@@ -1,0 +1,31 @@
+# =============================================================================
+# .gitignore — Prompt Analyzer Expert AI Spec-Kit
+# =============================================================================
+
+# --- Build Artifacts ---
+# None — this kit has no compile step; every artifact is Markdown.
+
+# --- IDE Temporary / Generated Files ---
+*.suo
+.vs/
+
+# --- Dependencies and Caches ---
+# node_modules/ only appears if rad-skill-finder's npx path was used locally
+node_modules/
+
+# --- Sensitive / Credential Files ---
+*.key
+*.pfx
+*.p12
+.env
+.env.*
+
+# --- Large / Noisy Files ---
+*.log
+*.dmp
+*.bak
+*.tmp
+
+# --- OS Artifacts ---
+Thumbs.db
+.DS_Store
