@@ -86,7 +86,7 @@ Bu kite özgü ikinci bir akış var — **analiz girdi/çıktı akışı**: `sr
 | `proje-haritasi.md` | Bu dosya. |
 | `ai-ignore-strategy.md` | AI bağlam dahil etme/hariç tutma stratejisi. |
 | `prompt-analyzer-expert-analysis.md` | Beş-mercek öz-denetimi (Step 11'de üretilir). |
-| `Prompts/image-prompts.md` | README banner'ları için 3 AI-görsel-üretim prompt'u (Overview, Core Features, Design & Philosophy) — accent color bu kite özgü mor-camgöbeği gradyanı, beş ışık ışını (beş merceği temsil eder). Görsellerin kendisi henüz üretilmedi — README'deki üç placeholder yorum satırı olarak duruyor. |
+| `Prompts/image-prompts.md` / `.tr-TR.md` | README banner'ları için 3 AI-görsel-üretim prompt'u — kendi başına yeterli, kite özgü sanat yönetimi: **"Spektrum Odası"** (karanlık optik gözlemevi; tek beyaz ışının kristal prizmada beş mor-cyan ışına ayrılması = beş mercek; robot/maskot/klavye yok). Eski paylaşılan `Prompts/system/` temel-prompt şeması emekliye ayrıldı. README'lerdeki (EN+TR) görsel etiketleri artık açık; PNG'ler üretilip `docs/images/`e inince görünürler. |
 
 ## `examples/`
 

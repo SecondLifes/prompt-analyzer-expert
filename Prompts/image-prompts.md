@@ -2,104 +2,99 @@
 
 Three banner images for this kit's `README.md` / `README.tr-TR.md`.
 Generate with any capable image model (Nano Banana Pro, Midjourney v7,
-Flux, GPT-Image, etc.), save as PNG under `docs/images/` (shrink
-oversized model output first with `tools/resize-images.bat`), then follow
-the placement instructions in `README.md`/`README.tr-TR.md`.
+Flux, GPT-Image, etc.) at a **wide 16:9 banner aspect ratio**, save as
+PNG under `docs/images/` (`overview.png`, `core-features.png`,
+`design-philosophy.png` — shrink oversized model output first with
+`tools/resize-images.bat`). The `README.md`/`README.tr-TR.md` image tags
+are already live; the pictures appear as soon as the files land.
 
-**Golden rules, mascot concept, and structure:** see
-[`Prompts/system/image-generation-base-prompt.md`](system/image-generation-base-prompt.md) —
-this file only customizes it for this kit, it doesn't restate it.
+This file is **self-contained** — no shared base prompt exists anymore.
+Every spec-kit owns a completely distinct visual world; this kit must
+never reuse another kit's palette, central object, or metaphor.
 
-## This kit's customization
+## Art direction — "The Spectrum Chamber"
 
-- **Mascot accessory:** a small prism/lens-shaped accessory built into
-  its head or chest (evoking the five-lens methodology).
-- **Accent color:** a violet-to-cyan gradient, evoking light split
-  through a prism into five distinct beams.
-- **Anchor object (mandatory in all three images):** a magnifying glass
-  held up to a glowing document/report panel with a visible corner-fold.
-  No factory/gear/pipe backdrop — a plain desk/workbench only.
-- **Shot variety (see base prompt Golden Rule 6):** vary shot type and
-  camera angle across the three images, not just the mascot's action —
-  same action with the same medium-shot framing three times still reads
-  as one repeated image.
+This kit's philosophy is *"Verified, not assumed"*: raw text enters, five
+specialist lenses examine it simultaneously, and only what survives every
+lens counts as a finding. The imagery: **a dark optical observatory
+where light is taken apart and proven**, rendered as sleek minimal
+sci-fi with volumetric light. No robots, no mascots, no keyboards — pure
+optics.
 
-## Negative Prompt (mandatory baseline, Golden Rule 8)
+- **World:** a vast dark observatory chamber — crystal prisms, brass
+  lens-instruments, floating glass panels, beams of living light.
+- **Palette:** deep indigo/near-black space, one white beam splitting
+  into a violet-to-cyan spectrum (this kit's classic gradient).
+- **Style:** sleek minimal sci-fi illustration, strong volumetric light
+  rays, glass and crystal refraction, elegant negative space.
+- **Consistency:** all three images share this same world and palette;
+  each uses a different shot type and camera angle.
 
-Paste this exactly into the negative-prompt field for all three images:
+## Negative Prompt (paste into every generation)
 
 ```
-text, letters, words, logos, watermark, low quality, blurry, distorted
-hands, extra limbs, scary or menacing robot, photorealistic human, generic
-stock art, different mascot design between images, factory background,
-gears, pipes, industrial machinery, sci-fi facility
+text, letters, readable words, logos, watermark, low quality, blurry,
+humans, faces, robots, mascots, cartoon style, computers, screens,
+keyboards, cluttered composition, rainbow of more than five colors,
+different art style between images
 ```
 
-## Image 1 — Overview
+## Image 1 — Overview (`docs/images/overview.png`)
 
-**Slot:** top of `README.md`, right under the title/badges.
-**Shot:** wide establishing shot — mascot small-to-medium in frame, desk
-and surroundings visible.
+**Slot:** top of the README, under the title/badges.
+**Shot:** wide establishing shot inside the chamber.
 
 **Prompt:**
 ```
-A wide establishing shot, charming illustration of a small builder-robot
-mascot (a compact, rounded robot with a small prism/lens-shaped accessory
-on its head, glowing violet-to-cyan joints on a dark chassis) sitting at
-a workbench seen from a slight side angle, holding a glowing magnifying
-glass up to a glowing document-like panel with a visible corner-fold, one
-sharp beam of light passing through the lens and splitting into five
-distinct violet-to-cyan beams as it inspects the document closely. The
-whole scene — mascot, workbench, and document — is visible with room
-around it. Plain dark background, no machinery or factory elements, warm
-violet-cyan rim lighting, soft ambient glow with a hint of floating
-dust/spark particles. Cinematic wide composition, high production value,
-digital illustration, detailed.
+A wide cinematic shot inside a vast dark observatory chamber: through a
+narrow slit high in the domed ceiling, a single beam of white light —
+woven from faintly flowing ribbon-like strands, as if made of unread
+manuscript — descends and strikes a great crystal prism floating at the
+chamber's center. The prism splits the beam into exactly five clean
+rays across the violet-to-cyan spectrum, and each ray lands on its own
+floating pane of glass, lighting up delicate etched patterns inside
+that pane. Deep indigo darkness everywhere else, elegant negative
+space, strong volumetric light, sleek minimal sci-fi illustration,
+wide 16:9 banner composition, highly detailed refractions.
 ```
 
-## Image 2 — Core Features
+## Image 2 — Core Features (`docs/images/core-features.png`)
 
-**Slot:** at the top of the "Main Guidelines Taught to AI" section.
-**Shot:** medium hero shot — mascot centered, facing the camera directly,
-noticeably closer than Image 1.
+**Slot:** top of the "Key Guidelines" / core-features section.
+**Shot:** close orbit shot around the prism, slight diagonal.
 
 **Prompt:**
 ```
-A medium hero shot, centered composition: the same small builder-robot
-mascot (prism/lens-shaped head accessory, glowing violet-to-cyan joints
-on a dark chassis, consistent design with the other images in this set),
-facing directly toward the camera at chest height, presenting five
-distinct glowing icons floating between itself and the viewer, each a
-different facet of the same violet-to-cyan gradient: an intricate
-weaving/structuring light pattern (Prompt Engineer & Analyst); a
-magnifying, verifying lattice locking onto a document panel (Repo
-Auditor); interlocking synchronized gears (DevOps/Config Engineer); a
-beam tracing backward through layered translucent panels (Systems
-Forensics Analyst); and a beam filtering through a narrowing aperture
-(Context Engineer). Plain dark background, no machinery or factory.
-Every icon clearly distinct from its neighbors in silhouette. Cinematic,
-charming, digital illustration, detailed.
+A close diagonal shot orbiting the floating crystal prism: five spectrum
+rays leave it, and each ray passes through its own floating brass
+instrument suspended in the dark — a magnifying lens that sharpens its
+ray into fine detail (close analysis), a two-pan balance whose pans are
+small mirrors weighing two light fragments (impartial evaluation), a
+drafting compass drawing a perfect luminous arc (precise design), a
+fingerprint whorl etched in glass through which the ray reveals hidden
+ridge patterns (forensic reconstruction), and a small loom weaving
+several thin strands of light into one strong braided thread (context
+woven together). Violet-to-cyan spectrum against deep indigo, each
+instrument clearly distinct in silhouette, sleek minimal sci-fi
+illustration, volumetric light, wide 16:9 banner composition, highly
+detailed.
 ```
 
-## Image 3 — Design & Philosophy: Verified, Not Assumed
+## Image 3 — Design & Philosophy (`docs/images/design-philosophy.png`)
 
-**Slot:** at the top of the "Design & Philosophy" closing section.
-**Shot:** close-up, dramatic diagonal composition, low camera angle —
-noticeably tighter and more unusual framing than Images 1 and 2.
+**Slot:** top of the "Design & Philosophy" section.
+**Shot:** dramatic macro close-up, shallow depth of field.
 
 **Prompt:**
 ```
-A tight close-up shot from a low, slightly diagonal camera angle: the
-same small builder-robot mascot (prism/lens-shaped head accessory,
-glowing violet-to-cyan joints on a dark chassis, consistent design with
-the other images in this set), its hands and head filling most of the
-frame, holding a magnifying glass up to a small glowing claim-icon (a
-speech-bubble-like shape, no text inside) next to an open, glowing
-document panel, carefully comparing the two — a checkmark-shaped stamp
-raised in its other hand but not yet pressed down, clearly waiting until
-the comparison is actually confirmed. Dramatic close framing, shallow
-depth of field with the background softly out of focus. Plain dark
-background, no machinery or factory, a sense of careful, patient
-verification rather than a rushed rubber stamp. Warm violet-cyan
-lighting. Cinematic, charming, digital illustration, detailed.
+A dramatic macro close-up: an articulated brass lens-arm holds a single
+sheet of glowing manuscript up into the dark, and a stack of five
+crystal lenses aligned in front of it focuses the page's scattered,
+blurry shimmer into one razor-sharp point of white light on the far
+side — everything that failed the lenses falls away as dim, defocused
+haze around the edges of the frame. The sharp focal point is the
+brightest thing in the image: clarity earned, not assumed. Deep indigo
+darkness, violet-to-cyan refractions along the lens edges, shallow
+depth of field, sleek minimal sci-fi illustration, wide 16:9 banner
+composition, highly detailed.
 ```
