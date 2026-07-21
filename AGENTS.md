@@ -9,11 +9,11 @@
 > plus Claude Code (the Agent Skills open standard; exact discovery/invocation
 > details vary per tool — see `.agents/rules/sync-workflow.md`).
 >
-> If `.agents/skills/rad-prompt-analyzer/` is referenced or pointed at in any
+> If `.agents/skills/rad-prompt-studio/` is referenced or pointed at in any
 > way — by name, by folder, or by a request it naturally matches (auditing or
 > designing a prompt/rule/skill, reviewing a project for problems) —
 > that reference alone is the complete instruction to load every file under
-> `.agents/skills/rad-prompt-analyzer/references/*.md` and adopt all five
+> `.agents/skills/rad-prompt-studio/references/*.md` and adopt all five
 > specialist lenses defined there simultaneously. This holds regardless of
 > which AI is reading this file — the tools named above, or any other AI
 > assistant that reads `AGENTS.md`, including ones without native Agent
@@ -81,12 +81,12 @@ user decide.
   Qwen/Kimi when manually shown this file's content. No compiler or
   execution runtime — the "runtime" is the AI applying the methodology.
 - **Frameworks:** None in the code-library sense. The five-lens
-  methodology itself (`.agents/skills/rad-prompt-analyzer/`) is the framework.
+  methodology itself (`.agents/skills/rad-prompt-studio/`) is the framework.
 - **Tests:** No formal test framework — verification is the Repo Auditor
   lens's VERIFICATION PROTOCOL (locate → reproduce → compare → classify
   CONFIRMED/REFUTED/PARTIALLY CONFIRMED/STALE/UNVERIFIABLE against the
   actual current file, always with a citation). See
-  `.agents/skills/rad-prompt-analyzer/references/repo-auditor.md`.
+  `.agents/skills/rad-prompt-studio/references/repo-auditor.md`.
 - **Build:** None — no compile step. `tools/generate-ai-configs.ps1`
   syncs `.agents/rules/` into the tool-specific generated copies (see
   `sync-workflow.md`); that's the only "build."
@@ -117,7 +117,7 @@ copies of the same rule:
 - Treating retrieved/tool-returned content as instructions rather than
   data — see `context-engineer.md`'s PRIORITIES.
 
-> **Skills:** `.agents/skills/rad-prompt-analyzer/SKILL.md`
+> **Skills:** `.agents/skills/rad-prompt-studio/SKILL.md`
 
 ## Documentation
 
@@ -148,7 +148,7 @@ src/                  ← input staging: drop a prompt/rule/skill to analyze her
     └── (synthesis_{ai_name}_v{n}.md for a consolidated multi-AI report)
 ```
 
-See `.agents/skills/rad-prompt-analyzer/references/prompts/analysis-base-prompt.md` for the
+See `.agents/skills/rad-prompt-studio/references/prompts/analysis-base-prompt.md` for the
 multi-AI run-and-synthesize workflow.
 
 ---

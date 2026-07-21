@@ -105,7 +105,7 @@ edilene kadar doğrulanmamıştır.
 yazma yalnızca Design/Correction/Optimization/Compression/Refactoring
 altında, açıkça istendiğinde olur.
 
-Tam kurallar: `.agents/skills/rad-prompt-analyzer/SKILL.md` ve `references/*.md`.
+Tam kurallar: `.agents/skills/rad-prompt-studio/SKILL.md` ve `references/*.md`.
 
 ---
 
@@ -123,7 +123,7 @@ prompt-analyzer-expert/
 │   ├── commands/
 │   │   └── review.md                # Slash-komut kaynağı: /review
 │   └── skills/
-│       ├── rad-prompt-analyzer/         # ⭐ Bu kitin ana skill'i — beş-mercek metodolojisinin kendisi
+│       ├── rad-prompt-studio/         # ⭐ Bu kitin ana skill'i — beş-mercek metodolojisinin kendisi
 │       │   ├── SKILL.md             # Giriş noktası — beş-mercek kimliği, bu kitin kullanım şekli
 │       │   └── references/          # Kökte SADECE mercekler var — sayı/isim sabit değil, bkz. SKILL.md Step 1
 │       │       ├── prompt-engineer-analyst.md   # Prompt tasarım/analiz/düzeltme/optimizasyon
@@ -204,7 +204,7 @@ Bir prompt, bir kural dosyası veya tam bir skill klasörü.
 ### 3. Analizi iste
 
 AI aracını bu projeye göster (kuralları nasıl devraldığı için yukarıdaki
-Desteklenen AI Araçları'na bakın), sonra `.agents/skills/rad-prompt-analyzer/`'ı
+Desteklenen AI Araçları'na bakın), sonra `.agents/skills/rad-prompt-studio/`'ı
 üstlenip `src/`'teki içeriği analiz etmesini iste. Sonuçlar
 `src/analysis/{ai_adı}_v1.md` olarak düşer.
 
@@ -212,7 +212,7 @@ Desteklenen AI Araçları'na bakın), sonra `.agents/skills/rad-prompt-analyzer/
 
 Aynı analizi birkaç araçta çalıştırıp sonuçları tek, kanıt-doğrulanmış bir
 rapora uzlaştırmak için
-`.agents/skills/rad-prompt-analyzer/references/prompts/analysis-base-prompt.md`'ye
+`.agents/skills/rad-prompt-studio/references/prompts/analysis-base-prompt.md`'ye
 bakın.
 
 > **Ek yapılandırma gerekmez.** Projeyi aç, tercih ettiğin AI'yı kullan ve farkı gör.
@@ -223,22 +223,22 @@ bakın.
 
 ### Kimliği üstlenme — hepsi çalışır
 
-Hiçbirinin kelimesi kelimesine aynı olmasına gerek yok — `.agents/skills/rad-prompt-analyzer/`'ın
+Hiçbirinin kelimesi kelimesine aynı olmasına gerek yok — `.agents/skills/rad-prompt-studio/`'ın
 ne yaptığına uyan herhangi bir istek, AI aracınız kendi birincil dosyasını
 yükledikten sonra bunu otomatik tetikler (yukarıdaki Desteklenen AI
 Araçları'na bakın).
 
-1. Konuşmaya "rad-prompt-analyzer" kişiliklerine bürün.
+1. Konuşmaya "rad-prompt-studio" kişiliklerine bürün.
 2. Sen artık bir prompt-analyzer'sin.
 3. Sen kıdemli bir prompt analizersin.
-4. Şimdi bu beş rolün bakış açısıyla, `skills/rad-prompt-analyzer/references/`
+4. Şimdi bu beş rolün bakış açısıyla, `skills/rad-prompt-studio/references/`
    altındaki beş dosyayı (`prompt-engineer-analyst.md`, `repo-auditor.md`,
    `devops-config-engineer.md`, `systems-forensics-analyst.md`,
    `context-engineer.md`) incele.
 
 Beş mercek dosyasının kendisinin meta-denetimi için, veya birden fazla
 AI'nin aynı hedefi analiz ettiği sonuçları uzlaştırmak için, bkz.
-`.agents/skills/rad-prompt-analyzer/references/prompts/analysis-base-prompt.md`
+`.agents/skills/rad-prompt-studio/references/prompts/analysis-base-prompt.md`
 — bu kitin ürettiği her analiz için tek standart taksonomi ve format.
 
 ### Analiz çalıştırma
@@ -258,7 +258,7 @@ Bu araçlar `AGENTS.md`'yi kendiliğinden okumaz — proje klasörü görünür/
 olarak, başka bir şey yapmadan önce şunu yapıştırın:
 
 ```
-Bu klasörü referans alarak .agents/skills/rad-prompt-analyzer/ klasöründeki
+Bu klasörü referans alarak .agents/skills/rad-prompt-studio/ klasöründeki
 SKILL.md'yi oku, sonra references/ kökünde (alt klasörler hariç) bulunan
 her dosyayı oku — kaç tane olduğu önemli değil, hepsi bir uzmanlık
 merceği — ve hepsini aynı anda tek bir birleşik kimlik olarak üstlen.
@@ -312,7 +312,7 @@ bakın — bunun için herkese açık bir issue açmayın.
 
 Kısa versiyon — metodolojiyi genişletmek istiyorsan ekle:
 
-1. **Yeni bir mercek** → mevcut merceklerin ROLE/PRIORITIES/WORK MODES/RESPONSE FORMAT şeklini takip eden yeni bir `.agents/skills/rad-prompt-analyzer/references/<mercek-adı>.md`, sonra `SKILL.md`'nin Step 1 tablosunu ve Step 3'ün birleşik taksonomi eşlemesini güncelle.
+1. **Yeni bir mercek** → mevcut merceklerin ROLE/PRIORITIES/WORK MODES/RESPONSE FORMAT şeklini takip eden yeni bir `.agents/skills/rad-prompt-studio/references/<mercek-adı>.md`, sonra `SKILL.md`'nin Step 1 tablosunu ve Step 3'ün birleşik taksonomi eşlemesini güncelle.
 2. **Yeni bir kural** → `.agents/rules/konu-adin.md`, sonra `.claude/rules/` ve `.cursor/rules/`'ı yeniden üretmek için `pwsh tools/generate-ai-configs.ps1` çalıştır — bu iki klasörü **elle düzenleme**.
 3. **Yeni bir örnek** → `sample-prompt.md`/`sample-analysis.md`'nin şeklini takip eden, gerçek kusurlu bir prompt + gerçek analizi, `examples/`'a.
 

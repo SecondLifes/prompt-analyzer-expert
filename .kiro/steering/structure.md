@@ -53,4 +53,4 @@ description: <one paragraph — what it does, when to use it>
 ```
 
 A single-file `SKILL.md` exceeding 250-350 lines should be split into
-`references/*.md`, same as `.agents/skills/rad-prompt-analyzer/` itself is.
+`references/*.md`, same as `.agents/skills/rad-prompt-studio/` itself is.

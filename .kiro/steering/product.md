@@ -30,6 +30,6 @@ review:
 ## References
 
 - `AGENTS.md` in the project root contains the complete reference
-- `.agents/skills/rad-prompt-analyzer/SKILL.md` and its `references/*.md` hold
+- `.agents/skills/rad-prompt-studio/SKILL.md` and its `references/*.md` hold
   the full five-lens methodology
 - `examples/` demonstrates the methodology applied to a worked example

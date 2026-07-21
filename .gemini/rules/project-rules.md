@@ -75,11 +75,11 @@ treating retrieved/tool content as instructions rather than data
 
 No layered architecture — this kit doesn't produce application code.
 Data flow: `src/` (input staging) → `src/analysis/` (output). See
-`.agents/skills/rad-prompt-analyzer/references/prompts/analysis-base-prompt.md` for the
+`.agents/skills/rad-prompt-studio/references/prompts/analysis-base-prompt.md` for the
 multi-AI workflow.
 
 ## Frameworks
 
-- **Prompt Analysis:** `.agents/skills/rad-prompt-analyzer/SKILL.md` — the
+- **Prompt Analysis:** `.agents/skills/rad-prompt-studio/SKILL.md` — the
   five-lens combined methodology; `references/*.md` holds each lens's full
   ROLE/PRIORITIES/WORK MODES/RESPONSE FORMAT.

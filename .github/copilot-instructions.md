@@ -38,7 +38,7 @@ silently; user decides.
 
 ## Context
 
-This project follows the conventions in `.agents/skills/rad-prompt-analyzer/`
+This project follows the conventions in `.agents/skills/rad-prompt-studio/`
 — five specialist lenses applied simultaneously to prompt/rule/skill/
 system analysis and design. See `AGENTS.md` in the project root for the
 complete convention reference.
@@ -55,7 +55,7 @@ complete convention reference.
    explicitly requested.
 4. **Preserve the target prompt's purpose, meaning, and scope** unless the
    user authorizes changes — see REVISION RULES in
-   `.agents/skills/rad-prompt-analyzer/references/prompt-engineer-analyst.md`.
+   `.agents/skills/rad-prompt-studio/references/prompt-engineer-analyst.md`.
 5. **Never round an uncertain verdict up to CONFIRMED/REFUTED** for a
    cleaner-looking report — default to PARTIALLY CONFIRMED or
    UNVERIFIABLE when evidence is suggestive but not conclusive.
@@ -103,7 +103,7 @@ revised prompt/rule content, not application code. See "Structure" in
 ## Frameworks
 
 See `AGENTS.md` for the full stack summary —
-`.agents/skills/rad-prompt-analyzer/SKILL.md` and its `references/*.md` hold
+`.agents/skills/rad-prompt-studio/SKILL.md` and its `references/*.md` hold
 the complete five-lens methodology; not repeated here.
 
 ---

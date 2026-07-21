@@ -56,7 +56,7 @@ improvement silently; let the user decide.
 - **Language:** Markdown — prompts, rules, skills, and analysis reports
 - **Native IDE/Runtime:** Any AI coding assistant with file access
 - **Main Frameworks:** None — the five-lens methodology
-  (`.agents/skills/rad-prompt-analyzer/`) is the framework
+  (`.agents/skills/rad-prompt-studio/`) is the framework
 - **Tests:** No formal test framework — verification is the Repo Auditor
   lens's VERIFICATION PROTOCOL (evidence-based claim-checking, always
   cited)
@@ -78,7 +78,7 @@ improvement silently; let the user decide.
   (`synthesis_{ai_name}_v{n}.md` for a consolidated multi-AI report).
 - Rule/skill files: `kebab-case.md`.
 - No module/import system — the five lenses live in
-  `.agents/skills/rad-prompt-analyzer/references/*.md`, loaded together as one
+  `.agents/skills/rad-prompt-studio/references/*.md`, loaded together as one
   combined identity per that skill's own `SKILL.md`.
 
 *(See the `AGENTS.md` global file and `.agents/rules/` folder for guidelines specific to frameworks and libraries.)*

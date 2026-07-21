@@ -128,7 +128,7 @@ personally checked it against the current file, this session.
 under Design/Correction/Optimization/Compression/Refactoring, explicitly
 requested.
 
-Full rules: `.agents/skills/rad-prompt-analyzer/SKILL.md` and its `references/*.md`.
+Full rules: `.agents/skills/rad-prompt-studio/SKILL.md` and its `references/*.md`.
 
 ---
 
@@ -146,7 +146,7 @@ prompt-analyzer-expert/
 │   ├── commands/
 │   │   └── review.md                # Slash-command source: /review
 │   └── skills/
-│       ├── rad-prompt-analyzer/         # ⭐ This kit's core skill — the five-lens methodology itself
+│       ├── rad-prompt-studio/         # ⭐ This kit's core skill — the five-lens methodology itself
 │       │   ├── SKILL.md             # Entry point — five-lens identity, how this kit uses it
 │       │   └── references/          # Root holds ONLY lenses — count/name not hardcoded, see SKILL.md Step 1
 │       │       ├── prompt-engineer-analyst.md   # Prompt design/analysis/correction/optimization
@@ -232,12 +232,12 @@ A prompt, a rule file, or a whole skill folder.
 
 Point your AI tool at this project (see Supported AI Tools above for how
 each one picks up the rules), then ask it to adopt
-`.agents/skills/rad-prompt-analyzer/` and analyze what's in `src/`. Results
+`.agents/skills/rad-prompt-studio/` and analyze what's in `src/`. Results
 land in `src/analysis/{ai_name}_v1.md`.
 
 ### 4. (Optional) Run it across multiple AIs and reconcile
 
-See `.agents/skills/rad-prompt-analyzer/references/prompts/analysis-base-prompt.md`
+See `.agents/skills/rad-prompt-studio/references/prompts/analysis-base-prompt.md`
 for running the same analysis across several tools and reconciling the
 results into one evidence-verified report.
 
@@ -250,20 +250,20 @@ results into one evidence-verified report.
 ### Adopting the identity — any of these work
 
 None of these need to be word-for-word — any request that matches what
-`.agents/skills/rad-prompt-analyzer/` does triggers it automatically once
+`.agents/skills/rad-prompt-studio/` does triggers it automatically once
 your AI tool has loaded its primary file (see Supported AI Tools above).
 
-1. "Adopt the `rad-prompt-analyzer` personas for this conversation."
+1. "Adopt the `rad-prompt-studio` personas for this conversation."
 2. "You are now a prompt-analyzer."
 3. "You're a senior prompt analyzer."
 4. "Now, from the perspective of these five roles, examine the five files
-   under `skills/rad-prompt-analyzer/references/` (`prompt-engineer-analyst.md`,
+   under `skills/rad-prompt-studio/references/` (`prompt-engineer-analyst.md`,
    `repo-auditor.md`, `devops-config-engineer.md`,
    `systems-forensics-analyst.md`, `context-engineer.md`)."
 
 For a meta-review of the five lens files themselves, or reconciling
 several AIs' analyses of the same target, see
-`.agents/skills/rad-prompt-analyzer/references/prompts/analysis-base-prompt.md` —
+`.agents/skills/rad-prompt-studio/references/prompts/analysis-base-prompt.md` —
 the one standard taxonomy and format for every analysis this kit produces.
 
 ### Running an analysis
@@ -281,7 +281,7 @@ These tools won't read `AGENTS.md` on their own — paste this in, with the
 project folder visible/attached, before anything else:
 
 ```
-Bu klasörü referans alarak .agents/skills/rad-prompt-analyzer/ klasöründeki
+Bu klasörü referans alarak .agents/skills/rad-prompt-studio/ klasöründeki
 SKILL.md'yi oku, sonra references/ kökünde (alt klasörler hariç) bulunan
 her dosyayı oku — kaç tane olduğu önemli değil, hepsi bir uzmanlık
 merceği — ve hepsini aynı anda tek bir birleşik kimlik olarak üstlen.
@@ -366,7 +366,7 @@ open a public issue for it.
 
 Quick version — if you want to extend the methodology, add:
 
-1. **A new lens** → a new `.agents/skills/rad-prompt-analyzer/references/<lens-name>.md` following the existing lenses' ROLE/PRIORITIES/WORK MODES/RESPONSE FORMAT shape, then update `SKILL.md`'s Step 1 table and Step 3's unified taxonomy mapping.
+1. **A new lens** → a new `.agents/skills/rad-prompt-studio/references/<lens-name>.md` following the existing lenses' ROLE/PRIORITIES/WORK MODES/RESPONSE FORMAT shape, then update `SKILL.md`'s Step 1 table and Step 3's unified taxonomy mapping.
 2. **A new rule** → `.agents/rules/your-topic.md`, then run `pwsh tools/generate-ai-configs.ps1` to regenerate `.claude/rules/` and `.cursor/rules/` — do **not** hand-edit those two folders directly.
 3. **A worked example** → a real flawed prompt plus a real analysis of it in `examples/`, following `sample-prompt.md`/`sample-analysis.md`'s shape.
 

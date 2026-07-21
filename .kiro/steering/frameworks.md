@@ -14,8 +14,8 @@
   `ADDITION`/`REMOVAL`·`MERGE`/`DISCARDED`) and Standard Finding Format for
   every analysis this kit produces — single file, whole project,
   meta-review, or multi-AI reconciliation alike.
-- **Skills:** `.agents/skills/rad-prompt-analyzer/SKILL.md`
-- **References:** `.agents/skills/rad-prompt-analyzer/references/*.md` — every
+- **Skills:** `.agents/skills/rad-prompt-studio/SKILL.md`
+- **References:** `.agents/skills/rad-prompt-studio/references/*.md` — every
   lens directly in this folder (count/name not hardcoded, see `SKILL.md`
   Step 1), plus two subfolders that are never lenses themselves:
   `design/prompt-patterns.md` (Design-mode-only, named prompt-structure

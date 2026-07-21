@@ -15,7 +15,7 @@
 
 | Framework | Usage |
 |-----------|-----|
-| `.agents/skills/rad-prompt-analyzer/` (five-lens methodology) | Prompt Engineer & Analyst, Repo Auditor, DevOps/Config Engineer, Systems Forensics Analyst, Context Engineer — adopted simultaneously for any prompt/rule/skill/system analysis |
+| `.agents/skills/rad-prompt-studio/` (five-lens methodology) | Prompt Engineer & Analyst, Repo Auditor, DevOps/Config Engineer, Systems Forensics Analyst, Context Engineer — adopted simultaneously for any prompt/rule/skill/system analysis |
 
 ## Databases
 
@@ -25,7 +25,7 @@ database-backed applications.
 ## Concurrency / Async
 
 Not applicable — analysis runs are sequential (see
-`.agents/skills/rad-prompt-analyzer/references/prompts/analysis-base-prompt.md`'s Golden
+`.agents/skills/rad-prompt-studio/references/prompts/analysis-base-prompt.md`'s Golden
 Rule: process one target fully, write its result, then move to the next —
 not two-pass/parallel).
 
@@ -58,5 +58,5 @@ Verification is the **Repo Auditor lens's VERIFICATION PROTOCOL**:
 - **Cite evidence** for every verdict — a verdict without a citation is
   not a verdict.
 
-See `.agents/skills/rad-prompt-analyzer/references/repo-auditor.md` for the
+See `.agents/skills/rad-prompt-studio/references/repo-auditor.md` for the
 full protocol.

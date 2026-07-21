@@ -2,7 +2,7 @@
 
 This is the input staging area for this kit. Drop whatever needs
 analyzing here — a prompt/rule `.md` file, or a whole skill folder — before
-asking an AI (with `.agents/skills/rad-prompt-analyzer/` adopted) to review it.
+asking an AI (with `.agents/skills/rad-prompt-studio/` adopted) to review it.
 
 This is **not**:
 - `examples/` — a curated worked example demonstrating the methodology,

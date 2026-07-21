@@ -73,6 +73,6 @@ its own `src/analysis/{target_name}/` folder.
 
 When more than one AI analyzes the same target and the results need
 reconciling into one report, see
-`.agents/skills/rad-prompt-analyzer/references/prompts/analysis-base-prompt.md` — it defines
+`.agents/skills/rad-prompt-studio/references/prompts/analysis-base-prompt.md` — it defines
 the synthesis process. The consolidated result lands in the same target
 folder: `src/analysis/{target_name}/synthesis_{ai_name}_v{n}.md`.
