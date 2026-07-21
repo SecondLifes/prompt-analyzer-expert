@@ -15,8 +15,8 @@ Güvenliği ciddiye alıyoruz. Bu kitte — güvensiz davranışa, kimlik bilgis
 sızıntısına veya istenmeyen dosya/veri kaybına yol açabilecek bir kural,
 skill veya üretici script'te — bir güvenlik açığı bulursanız, lütfen
 `security` etiketiyle **[FILL IN: repo URL]/issues** üzerinden, ya da
-konu henüz herkese açık olmamalıysa özel olarak **[FILL IN: contact
-email]** adresinden bildirin.
+konu henüz herkese açık olmamalıysa özel olarak **baspinar99@gmail.com
+veya emr.pov@gmail.com** adresinden bildirin.
 
 Lütfen şunları ekleyin:
 
