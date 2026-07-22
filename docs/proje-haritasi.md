@@ -26,6 +26,7 @@ Bu kite özgü ikinci bir akış var — **analiz girdi/çıktı akışı**: `sr
 |---|---|
 | `AGENTS.md` | Codex CLI, Cursor, GitHub Copilot, Gemini/Antigravity, Kiro ve (manuel olarak) Qwen/Kimi'nin okuduğu evrensel kural özeti — Identity, Skill Check, Working Directory, Proactive Quality Suggestions, `rad-prompt-studio` skill'inin tetikleyici paragrafı. |
 | `README.md` / `README.tr-TR.md` | İnsan okuyucu için tanıtım — paralel doldurulmuş İngilizce/Türkçe çift, aynı "Prompt Analyzer Expert" başlığı (ayrı Türkçe başlık yok). Dosya adı nokta-ayraçlı. Rozet satırında ve footer'da `ACKNOWLEDGMENTS.md`/`.tr-TR.md`'ye link var; üç HTML-yorum resim placeholder'ı (`docs/images/overview.png`, `core-features.png`, `design-philosophy.png`) ve gerçek içerikli bir "🎯 Design & Philosophy" / "Tasarım ve Felsefe" bölümü içeriyor. |
+| `settings.json` | Bu kitin kendi çalışma-zamanı ayarları — commit'lenir. Şu an sadece `versioning.current_version` (semver) tutuyor; şema `.agents/rules/kit-settings.md`'de. |
 | `ACKNOWLEDGMENTS.md` / `ACKNOWLEDGMENTS.tr-TR.md` | Bu kitin dayandığı açık kaynak/ticari/referans kaynakları için "teşekkürler" sayfası — README'nin rozet satırı, indeksi ve footer'ından link verilir. Bu kitin metodolojisi özgün olduğundan Open Source/Commercial tabloları büyük ölçüde boş; asıl içerik Referanslar bölümünde (workspace'in kendi beş-mercek sistemi, Agent Skills açık standardı, `npx skills`/vercel-labs ekosistemi). |
 | `LICENSE` | Apache License 2.0 — APPENDIX'teki `Copyright 2026 Emrah BAŞPINAR - Recep Eymen BAŞPINAR` `template-vars.json`'dan dolduruldu, gövde metni değiştirilmedi. |
 | `CODE_OF_CONDUCT.md` | Contributor Covenant v1.4 — Türkçe çevirisi kasıtlı olarak yok. |
@@ -40,6 +41,8 @@ Bu kite özgü ikinci bir akış var — **analiz girdi/çıktı akışı**: `sr
 | Dosya | Konu |
 |---|---|
 | `sync-workflow.md` | Çoklu-araç senkron mimarisinin nasıl çalıştığı — önce bunu oku. |
+| `kit-settings.md` | Kit kökündeki `settings.json`'ın şeması ve kullanım kuralları (versiyon bilgisi, Golden Rule 7'nin etiketleme adımı buradan okur/yazar). |
+| `local-machine-registry.md` | Bu makineye özel `%USERPROFILE%.radsettings.json` kaydı — kurulu kütüphane kaynak yollarını okuyup gerçek kaynağı tahmin yerine doğrudan okuma kuralı. |
 | `analysis-output.md` | `src/` (girdi) → `src/analysis/` (çıktı) akışı, `{ai_adı}_v{numara}.md` isimlendirme kuralı, versiyonlama mantığı. |
 
 ### `.agents/commands/` — 1 dosya
