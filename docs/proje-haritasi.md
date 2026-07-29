@@ -42,7 +42,7 @@ Bu kite özgü ikinci bir akış var — **analiz girdi/çıktı akışı**: `sr
 |---|---|
 | `sync-workflow.md` | Çoklu-araç senkron mimarisinin nasıl çalıştığı — önce bunu oku. |
 | `kit-settings.md` | Kit kökündeki `settings.json`'ın şeması ve kullanım kuralları (versiyon bilgisi, Golden Rule 7'nin etiketleme adımı buradan okur/yazar). |
-| `local-machine-registry.md` | Bu makineye özel `%USERPROFILE%.radsettings.json` kaydı — kurulu kütüphane kaynak yollarını okuyup gerçek kaynağı tahmin yerine doğrudan okuma kuralı. |
+| `local-machine-registry.md` | İki katmanlı `.rad` hub'ı: **sistem root** (`%ProgramData%\rad` — makine geneli, tüm kullanıcılar: `registry.json`, ortak kurallar, ortak skill'ler) + **kullanıcı root** (`%USERPROFILE%\.rad` — kişisel: `settings.json`, `analysis\`). Başka bir kite `settings.json`'daki `references` ile ad üzerinden referans verme (yol asla hardcode edilmez), ortak kuralları canlı okuma, ve kurulu kütüphane kaynağını tahmin yerine doğrudan okuma kuralları burada. |
 | `analysis-output.md` | `src/` (girdi) → `src/analysis/` (çıktı) akışı, `{ai_adı}_v{numara}.md` isimlendirme kuralı, versiyonlama mantığı. |
 
 ### `.agents/commands/` — 1 dosya
@@ -80,6 +80,7 @@ Bu kite özgü ikinci bir akış var — **analiz girdi/çıktı akışı**: `sr
 
 | Dosya | Ne işe yarar |
 |---|---|
+| `rad-register.ps1` | Bu kiti makine-geneli `.rad` registry'sine (`%ProgramData%\rad\registry.json`) kaydeder — başka kitler bu kite **yol yerine ad** ile referans verebilsin diye. Yönetici yetkisi gerektirmez: klasörü ilk oluşturan `CREATOR OWNER` üzerinden tam yetki aldığı için ACL'i (`Users → Modify`) kendisi ayarlar; bu adım olmazsa ProgramData'nın varsayılan izinleri yüzünden **ikinci kullanıcı** dosyayı yazamaz. Yazma kilitli + atomik (temp dosya + rename). `-Name` ile farklı ad, `-Unregister` ile kayıt silme. Kit taşınınca/yeniden klonlanınca tekrar çalıştırılmalı. |
 | `generate-ai-configs.ps1` | `.agents/rules`, `.agents/commands`'ı `.claude/`, `.cursor/`'a senkronlar; her `.agents/skills/*` için `/​<skill-adı>` komut sarmalayıcısı üretir. |
 
 ## `docs/`
