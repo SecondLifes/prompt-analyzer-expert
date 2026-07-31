@@ -80,7 +80,7 @@ Bu kite özgü ikinci bir akış var — **analiz girdi/çıktı akışı**: `sr
 
 | Dosya | Ne işe yarar |
 |---|---|
-| `rad-register.ps1` | Bu kiti makine-geneli `.rad` registry'sine (`%ProgramData%\rad\registry.json`) kaydeder — başka kitler bu kite **yol yerine ad** ile referans verebilsin diye. Yönetici yetkisi gerektirmez: klasörü ilk oluşturan `CREATOR OWNER` üzerinden tam yetki aldığı için ACL'i (`Users → Modify`) kendisi ayarlar; bu adım olmazsa ProgramData'nın varsayılan izinleri yüzünden **ikinci kullanıcı** dosyayı yazamaz. Yazma kilitli + atomik (temp dosya + rename). `-Name` ile farklı ad, `-Unregister` ile kayıt silme. Kit taşınınca/yeniden klonlanınca tekrar çalıştırılmalı. |
+| `register.bat` | Bu kiti makine-geneli `.rad` registry'sine kaydeder — kendi kayıt mantığını taşımaz, sadece hub kökündeki symlink üzerinden workspace'in kendi `rad.ps1`'ini `-Action Register` ile çağırır. Hub kurulu değilse sadece "Hub kurulu değil." der, durur. `-Name` ile farklı ad, `-Unregister` ile kayıt silme. Kit taşınınca/yeniden klonlanınca tekrar çalıştırılmalı. |
 | `generate-ai-configs.ps1` | `.agents/rules`, `.agents/commands`'ı `.claude/`, `.cursor/`'a senkronlar; her `.agents/skills/*` için `/​<skill-adı>` komut sarmalayıcısı üretir. |
 
 ## `docs/`
