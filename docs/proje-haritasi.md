@@ -42,7 +42,7 @@ Bu kite özgü ikinci bir akış var — **analiz girdi/çıktı akışı**: `sr
 |---|---|
 | `sync-workflow.md` | Çoklu-araç senkron mimarisinin nasıl çalıştığı — önce bunu oku. |
 | `kit-settings.md` | Kit kökündeki `settings.json`'ın şeması ve kullanım kuralları (versiyon bilgisi, Golden Rule 7'nin etiketleme adımı buradan okur/yazar). |
-| `local-machine-registry.md` | Tek, makine geneli `.rad` hub'ı (`%ProgramData%\rad`): `registry.json`, ortak kurallar, ortak skill'ler, `settings.json` ve `analysis\` hepsi ayni kokte (eski sistem/kullanici ayrimi kaldirildi). Baska bir kite `settings.json`'daki `references` ile ad uzerinden referans verme (yol asla hardcode edilmez), ortak kurallari canli okuma, ve kurulu kutuphane kaynagini tahmin yerine dogrudan okuma kurallari burada. |
+| `local-machine-registry.md` | Tek, makine geneli `.rad` hub'ı (`%ProgramData%\rad`): tek bir `settings.json` (root + kits + kisisel ayarlar birlikte), ortak kurallar/skiller/analiz hepsi workspace'in kendi `share\` klasorune canli link. Baska bir kite kendi `settings.json`'daki `references` ile ad uzerinden referans verme (yol asla hardcode edilmez), ortak kurallari canli okuma, ve kurulu kutuphane kaynagini tahmin yerine dogrudan okuma kurallari burada. |
 | `analysis-output.md` | `src/` (girdi) → `src/analysis/` (çıktı) akışı, `{ai_adı}_v{numara}.md` isimlendirme kuralı, versiyonlama mantığı. |
 
 ### `.agents/commands/` — 1 dosya
