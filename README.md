@@ -158,7 +158,7 @@ prompt-analyzer-expert/
 │       │           └── analysis-base-prompt.md  # THE standard: 10-category taxonomy, finding format, process —
 │       │                                         # single file/folder, meta-review, and multi-AI reconciliation alike
 │       ├── rad-skill-finder/        # Bundled — finds existing skills before writing one from scratch
-│       ├── rad-python/              # Bundled — for ad-hoc helper scripts the AI writes while working here
+│       ├── python/              # Bundled — for ad-hoc helper scripts the AI writes while working here
 │       └── rad-web-scraping/        # Bundled — web scraping / structured data extraction
 │
 ├── tools/

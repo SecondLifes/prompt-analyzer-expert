@@ -61,12 +61,12 @@ alongside this SKILL.md — self-contained, no external path dependency)
 into the new template folder — the sync architecture is preserved:
 - `.agents/` single source of truth → generated `.claude/`, `.cursor/`
   copies
-- `.agents/skills/rad-skill-finder/`, `.agents/skills/rad-python/`,
+- `.agents/skills/rad-skill-finder/`, `.agents/skills/python/`,
   `.agents/skills/rad-prompt-engineer/`, `.agents/skills/rad-web-scraping/`
   — bundled by default (see Step 11's staleness check for keeping each
   current). `rad-skill-finder` and `rad-prompt-engineer` are portable
   variants (workspace-absolute path references replaced with "this
-  project's own X"); `rad-python` and `rad-web-scraping` are copied as-is
+  project's own X"); `python` and `rad-web-scraping` are copied as-is
   since neither ever had workspace-specific content.
 - Hand-authored `.github/copilot-instructions.md`,
   `.gemini/rules/*.md`, `.kiro/steering/*.md`
@@ -264,7 +264,7 @@ from the scaffold — and fix any real finding **both** in the new template
 and at the source (`blank-scaffold/`) so later templates don't inherit it.
 
 **Bundled-skill staleness check:** for each of `rad-skill-finder`,
-`rad-python`, `rad-prompt-engineer`, and `rad-web-scraping`, `diff` this template's
+`python`, `rad-prompt-engineer`, and `rad-web-scraping`, `diff` this template's
 `.agents/skills/<name>/` against the current version at this workspace's
 `.claude/skills/<name>/` (accounting for the intentional
 portability edits in the two skills that have them — see each bundled

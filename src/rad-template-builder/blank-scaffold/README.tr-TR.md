@@ -109,7 +109,7 @@
 │   └── skills/                      # Talep üzerine yüklenen skill'ler (klasör başına SKILL.md) — Claude Code,
 │       │                             # Cursor, Codex CLI, Copilot ve Gemini/Antigravity tarafından native okunur
 │       ├── rad-skill-finder/        # Bundle — sıfırdan yazmadan önce mevcut skill'leri arar
-│       ├── rad-python/              # Bundle — AI'nin burada çalışırken yazdığı yardımcı script'ler için
+│       ├── python/              # Bundle — AI'nin burada çalışırken yazdığı yardımcı script'ler için
 │       ├── rad-prompt-engineer/     # Bundle — beş-mercek prompt/sistem denetimi
 │       └── rad-web-scraping/        # Bundle — web scraping / yapılandırılmış veri çıkarma (araç seçimi, keşif önceliği)
 │                                     # (stack'e özgü skill'ler burada, stack doldurulurken eklenir — bkz. Step 7/8)

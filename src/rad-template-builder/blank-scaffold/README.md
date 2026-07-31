@@ -110,7 +110,7 @@ The **[Project Name] AI Spec-Kit** is not a code framework — it's a set of **b
 │   └── skills/                      # On-demand skills (SKILL.md per folder) — read natively by
 │       │                             # Claude Code, Cursor, Codex CLI, Copilot and Gemini/Antigravity
 │       ├── rad-skill-finder/        # Bundled — finds existing skills before writing one from scratch
-│       ├── rad-python/              # Bundled — for ad-hoc helper scripts the AI writes while working here
+│       ├── python/              # Bundled — for ad-hoc helper scripts the AI writes while working here
 │       ├── rad-prompt-engineer/     # Bundled — five-lens prompt/system audit
 │       └── rad-web-scraping/        # Bundled — web scraping / structured data extraction (tool selection, discovery priority)
 │                                     # (add stack-specific skills here as the stack is filled in — see Step 7/8)

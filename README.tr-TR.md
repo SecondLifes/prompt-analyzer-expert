@@ -141,7 +141,7 @@ prompt-analyzer-expert/
 │       │           └── analysis-base-prompt.md  # ASIL STANDART: 10-kategorili taksonomi, bulgu formatı, süreç —
 │       │                                         # tek dosya/klasör, meta-denetim ve çoklu-AI uzlaştırma dahil hepsi için
 │       ├── rad-skill-finder/        # Bundle — sıfırdan yazmadan önce mevcut skill'leri arar
-│       ├── rad-python/              # Bundle — AI'nin burada çalışırken yazdığı yardımcı script'ler için
+│       ├── python/              # Bundle — AI'nin burada çalışırken yazdığı yardımcı script'ler için
 │       └── rad-web-scraping/        # Bundle — web scraping / yapılandırılmış veri çıkarma
 │
 ├── tools/

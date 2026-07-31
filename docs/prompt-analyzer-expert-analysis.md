@@ -49,17 +49,17 @@ not assumed.
 
 ## Advisory
 
-### `rad-python`'s bundled description still says "in this workspace"
+### `python`'s bundled description still says "in this workspace"
 
-- **Evidence:** `.agents/skills/rad-python/SKILL.md`'s frontmatter
+- **Evidence:** `.agents/skills/python/SKILL.md`'s frontmatter
   description ends "...including ad-hoc scripts written to accomplish a
   task in this workspace."
 - **Impact:** Minor wording residue — reads slightly oddly in a kit
   explicitly designed to be copied out of the originating workspace, but
   doesn't change behavior (the skill still triggers and works correctly).
 - **Scope note:** This wording is shared verbatim with `batch-script-expert`'s
-  bundled `rad-python` copy — it's an upstream inconsistency in how
-  `rad-python` gets bundled generally (it "never had workspace-specific
+  bundled `python` copy — it's an upstream inconsistency in how
+  `python` gets bundled generally (it "never had workspace-specific
   content" per `rad-template-builder`'s own Step 5 note, but this one
   phrase is a minor exception), not something specific to this kit. Fixing
   it here alone wouldn't resolve the same wording in other kits or in the
@@ -105,7 +105,7 @@ not assumed.
 - **LICENSE:** correctly substituted (`Copyright (c) 2026 Emrah BAŞPINAR -
   Recep Eymen BAŞPINAR`) — matches `template-vars.json`'s current values.
 - **Skill inventory matches documentation:** `.agents/skills/` contains
-  exactly `rad-prompt-analyzer`, `rad-python`, `rad-skill-finder`,
+  exactly `rad-prompt-analyzer`, `python`, `rad-skill-finder`,
   `rad-web-scraping` — matches `docs/proje-haritasi.md`'s claim, and the
   generator script's own coverage check reported "OK (every rule/command/
   skill is mentioned)."
@@ -122,6 +122,6 @@ not assumed.
 
 1. ~~Decide on the `.specify/` Warning~~ — resolved (one-sentence
    disclaimer added to `.claude/CLAUDE.md`, see above).
-2. `rad-python`'s wording residue — out of this kit's scope alone; worth
+2. `python`'s wording residue — out of this kit's scope alone; worth
    raising as a workspace-wide cleanup item if the user wants it addressed
    everywhere at once, not just here. Still open.
