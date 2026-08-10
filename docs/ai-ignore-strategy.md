@@ -20,6 +20,7 @@ The strategy is applied in three complementary layers:
   directly.
 
 ### IDE Temporary Files
+- `.serena/` — Serena MCP coding-agent toolkit working directory (project memory/config); exclude from AI context and IDE indexing regardless of stack
 - `*.suo`, `.vs/`
 
 ### Build / Output Directories

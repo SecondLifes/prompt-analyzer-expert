@@ -128,7 +128,7 @@ checked it against the actual current file, this session.
 ### Excludes (never useful as context)
 
 - Build artifacts: none — no compile step
-- IDE temporaries: `*.suo`, `.vs/`
+- IDE temporaries: `*.suo`, `.vs/`, `.serena/`
 - Output dirs: none beyond `src/analysis/` (which IS useful context — past
   analysis results inform a new one)
 - Secrets and noise: `*.key`, `*.pfx`, `.env`, `*.log`, `*.bak`

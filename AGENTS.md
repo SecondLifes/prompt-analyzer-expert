@@ -211,7 +211,7 @@ same session — they're mirrors of the same content, not additive.
 
 ### Files AI Must Never Use as Context
 
-- IDE temporaries: `.vs/`, `*.suo`
+- IDE temporaries: `.vs/`, `*.suo`, `.serena/`
 - Secrets: `*.key`, `*.pfx`, `*.p12`, `.env`, `.env.*`
 - Noise: `*.log`, `*.bak`, `*.tmp`
 

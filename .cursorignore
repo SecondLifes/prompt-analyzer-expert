@@ -8,6 +8,7 @@
 # None — this kit has no compile step; every artifact is Markdown.
 
 # --- IDE Temporary Files ---
+.serena/
 *.suo
 .vs/
 
