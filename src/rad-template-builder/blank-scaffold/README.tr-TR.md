@@ -244,7 +244,7 @@ bakın — bunun için herkese açık bir issue açmayın.
 Kısa versiyon — favori framework'ün/kütüphanen için AI rehberi gerekiyorsa ekle:
 
 1. **Kural** → `.agents/rules/framework-adin.md`, sonra `.claude/rules/` ve `.cursor/rules/`'ı yeniden üretmek için `pwsh tools/generate-ai-configs.ps1` çalıştır — bu iki klasörü **elle düzenleme**, bir sonraki çalıştırmada üzerine yazılır.
-2. **Skill** → `.agents/skills/framework-adin/SKILL.md` (tek kopya, her desteklenen araç tarafından native okunur — üretilecek içerik yok, ama Claude Code'un eşleşen `/framework-adin` komut sarmalayıcısını da alması için sonrasında `pwsh tools/generate-ai-configs.ps1` çalıştır).
+2. **Skill** → `.agents/skills/framework-adin/SKILL.md` (tek kopya, düzenlendiği tek yer — üretilecek içerik yok, ama Claude Code'un eşleşen `/framework-adin` komut sarmalayıcısını da alması için sonrasında `pwsh tools/generate-ai-configs.ps1` çalıştır).
 3. **Referans** → `AGENTS.md`'de (ve framework/veritabanı-özelse `.gemini/rules/project-rules.md`'de, mevcut girdilerle tutarlı şekilde) bahset.
 
 ### Nasıl katkıda bulunulur
