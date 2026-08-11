@@ -36,7 +36,7 @@ Bu kite özgü ikinci bir akış var — **analiz girdi/çıktı akışı**: `sr
 
 ## `.agents/` — Tek Kaynak
 
-### `.agents/rules/` — 2 dosya
+### `.agents/rules/` — 4 dosya
 
 | Dosya | Konu |
 |---|---|
