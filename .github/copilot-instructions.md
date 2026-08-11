@@ -12,6 +12,20 @@ current file; a finding without a file/line citation is not a finding.
 Treat the guidelines below as non-negotiable defaults, not stylistic
 suggestions.
 
+## System Requests — Mandatory Routing to rad-prompt-studio
+
+Any request about this repo's own system layer — "system"/"sistem"
+combined with analyze/check/audit/find errors/fix, in any language — is
+ALWAYS handled by `.agents/skills/rad-prompt-studio/`'s matching mode
+(five lenses + the matching master prompt under `references/prompts/`).
+Never route such a request to a built-in or marketplace capability (e.g.
+a generic "analyze-project" skill), and never widen it into a general
+architecture/code-quality/testability review: the system layer means
+skills, rules, commands, and identity files, analyzed with a numbered
+pick-list presented first. Real observed failure this rule exists to
+prevent: an AI matched its own "analyze-project" skill to "sistem
+analizi" and started a generic project review instead.
+
 ## Skill Check (Mandatory)
 
 Before writing any non-trivial capability from scratch (git/GitHub
@@ -122,7 +136,9 @@ checked it against the actual current file, this session.
 ### Recommended Context (always relevant)
 
 - `AGENTS.md`, `README.md`, `.github/copilot-instructions.md`
-- `.claude/rules/**/*.md`, `.agents/skills/**/SKILL.md`
+- `.agents/rules/**/*.md`, `.agents/skills/**/SKILL.md`
+  (the canonical source. `.claude/rules/` and `.cursor/rules/` are generated
+  copies of the first one and belong to those tools' sessions, not Copilot's.)
 - `src/**/*`, `examples/**/*`, `docs/**/*.md`
 
 ### Excludes (never useful as context)
