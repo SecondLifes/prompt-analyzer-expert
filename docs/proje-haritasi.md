@@ -51,7 +51,7 @@ Bu kite özgü ikinci bir akış var — **analiz girdi/çıktı akışı**: `sr
 |---|---|
 | `review.md` | `/review` slash-komutu — `git diff`'i beş-mercek metodolojisine göre incelet: kanıt-atıflı mı, verdict şişirilmiş mi, yetkisiz revizyon var mı, çıktı adlandırması doğru mu. |
 
-### `.agents/skills/` — 4 klasör
+### `.agents/skills/` — 5 klasör
 
 | Klasör | Ne işe yarar |
 |---|---|
@@ -59,6 +59,7 @@ Bu kite özgü ikinci bir akış var — **analiz girdi/çıktı akışı**: `sr
 | `rad-skill-finder/` | Workspace'in kendi `.claude/skills/rad-skill-finder/`'ının birebir aynası — sıfırdan yazmadan önce ilgili bir skill olup olmadığını kontrol eder. |
 | `python/` | Workspace'in kendi `.claude/skills/python/`'unun birebir kopyası — AI'nin yardımcı script yazması gerektiğinde (örn. bir analiz sonucunu işleyen tek seferlik bir script) kullanılır. |
 | `rad-web-scraping/` | Workspace'in kendi `.claude/skills/rad-web-scraping/`'inin birebir kopyası — bu kitin ana konusuyla doğrudan ilgili değil, blank-scaffold'un varsayılan bundle'ının bir parçası olarak geldi; kullanılmazsa zararsız. |
+| `rad-code-fix/` | Workspace'in kendi `.claude/skills/rad-code-fix/`'inin birebir kopyasi (workspace'e ozgu icerik yok) — dilden ve arac zincirinden bagimsiz butun-dosya kod denetimi. Once olculebilir bir baslangic durumu alir, bulgulari kanitla raporlar, onaylanan duzeltmeleri bagimlilik DAG'inda yapraktan koke dogru uygular, mevcut koda ozellik ekler ve baskasinin yazdigi bir bulgu raporunu — her maddeyi kodun bugunku haline karsi yeniden dogrulayip artik gecerli olmayanlari ayirarak — uygular. `references/` altinda bulgu taksonomisi, guvenli probe kaliplari ve arac-zinciri kesif haritasi bulunur. |
 
 ---
 
