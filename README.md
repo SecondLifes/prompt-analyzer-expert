@@ -2,17 +2,11 @@
 
 <div align="center">
 
-**An opinionated ecosystem of rules, *skills* and *steerings* to bring five-lens, evidence-based prompt/rule/skill auditing to any AI coding assistant.**
+**An opinionated ecosystem of rules and *skills* to bring five-lens, evidence-based prompt/rule/skill auditing to any AI coding assistant.**
 
 [![🇹🇷 Türkçe ](https://img.shields.io/badge/Turkish-Türkiye-red)](README.tr-TR.md)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](https://www.apache.org/licenses/LICENSE-2.0)
-[![GitHub Copilot](https://img.shields.io/badge/GitHub%20Copilot-Ready-blue?logo=github)](https://github.com/features/copilot)
-[![Cursor](https://img.shields.io/badge/Cursor-Rules-purple)](https://cursor.sh)
 [![Claude](https://img.shields.io/badge/Claude-Code-brown?logo=anthropic)](https://claude.ai)
-[![Gemini](https://img.shields.io/badge/Gemini-Skills-orange?logo=google)](https://gemini.google.com)
-[![Kiro](https://img.shields.io/badge/Kiro-Steering-teal)](https://kiro.dev)
-[![Qwen](https://img.shields.io/badge/Qwen-AGENTS.md-purple)](https://chat.qwen.ai)
-[![Kimi](https://img.shields.io/badge/Kimi-AGENTS.md-lightgrey)](https://kimi.moonshot.cn)
 
 *[🇹🇷 Türkçe](README.tr-TR.md) · [Contributing](CONTRIBUTING.md) · [Code of Conduct](CODE_OF_CONDUCT.md) · [Security](SECURITY.md) · [Acknowledgments](ACKNOWLEDGMENTS.md)*
 
@@ -78,20 +72,17 @@ architecture. It:
 
 ## 🤖 Supported AI Tools
 
+This kit supports exactly two tools: Claude Code and Codex. (Cursor, GitHub Copilot,
+Gemini/Antigravity and Kiro files were removed on 2026-11-20.)
+
 | Tool | Configuration File | How It Works |
 |---|---|---|
-| **GitHub Copilot** | `.github/copilot-instructions.md` | Pre-prompt injected into Workspace/Chat |
-| **Cursor** | `.cursor/rules/*.md` (generated) | Rules loaded by context |
 | **Claude Code** | `.claude/` (rules generated, skills shared) | Rules by context and skills in the terminal |
-| **Codex CLI** | `AGENTS.md` | Reads it directly, no dedicated folder needed |
-| **Google Gemini / Antigravity** | `.gemini/rules/project-rules.md` | Summary rules, condensed like `AGENTS.md` |
-| **Kiro AI** | `.kiro/steering/*.md` | Stack and architectural constraints |
-| **Qwen / Kimi** | `AGENTS.md` (manual) | No native auto-discovery — point the tool at `AGENTS.md` explicitly; unlike the tools above, it is not read automatically |
-| **Any AI** | `AGENTS.md` | Universal rules (project root) |
-| **All of the above** | `.agents/skills/*/SKILL.md` | Shared skills — Agent Skills open standard, one copy for every tool |
+| **Codex** | `AGENTS.md`, `.agents/skills/` | Reads both directly, no generated copy needed |
+| **Both** | `.agents/skills/*/SKILL.md` | Shared skills — Agent Skills open standard, one copy for both tools |
 
 > Rules and commands have a single canonical source at `.agents/rules/` and
-> `.agents/commands/`; `.claude/rules`, `.cursor/rules` and `.claude/commands`
+> `.agents/commands/`; `.claude/rules` and `.claude/commands`
 > are generated from it by `tools/generate-ai-configs.ps1` — see
 > `.agents/rules/sync-workflow.md`.
 
@@ -135,11 +126,11 @@ Full rules: `.agents/skills/rad-prompt-studio/SKILL.md` and its `references/*.md
 ```
 prompt-analyzer-expert/
 │
-├── AGENTS.md                        # 🌐 Universal rules (Codex, Copilot, Kiro, Antigravity, Gemini)
+├── AGENTS.md                        # 🌐 Codex reads this directly; CLAUDE.md restates it
 │
 ├── .agents/                         # 📦 SINGLE SOURCE OF TRUTH — edit here, nowhere else
 │   ├── rules/
-│   │   ├── sync-workflow.md         # How this whole multi-tool setup is kept in sync — read first
+│   │   ├── sync-workflow.md         # How the .agents/ → .claude sync works — read first
 │   │   └── analysis-output.md       # src/ (input) → src/analysis/ (output) convention, {ai_name}_v{n}.md naming
 │   ├── commands/
 │   │   └── review.md                # Slash-command source: /review
@@ -162,13 +153,10 @@ prompt-analyzer-expert/
 │       └── rad-web-scraping/        # Bundled — web scraping / structured data extraction
 │
 ├── tools/
-│   └── generate-ai-configs.ps1      # Regenerates .claude/rules, .cursor/rules, .claude/commands
+│   └── generate-ai-configs.ps1      # Regenerates .claude/rules, .claude/commands
 │
 ├── .claude/                         # Claude Code — CLAUDE.md, generated rules/commands
-├── .github/                         # GitHub Copilot pre-prompt
-├── .cursor/                         # Cursor — generated rules
-├── .gemini/                         # Gemini/Antigravity summary
-├── .kiro/                           # Kiro steering docs
+# CI workflows
 ├── .specify/                        # AI-assisted spec templates — see docs/prompt-analyzer-expert-analysis.md's
 │                                     # Warning finding: still shaped for layered application code, use loosely
 │
@@ -189,9 +177,7 @@ prompt-analyzer-expert/
 
 ## 🔧 Prerequisites
 
-- **Any AI coding assistant with file access** (Claude Code, Cursor, Codex
-  CLI, GitHub Copilot, Gemini/Antigravity, Kiro) — or Qwen/Kimi with
-  `AGENTS.md`'s content shown manually.
+- **Claude Code or Codex** — the two AI coding tools this kit supports.
 - **PowerShell 7+ (`pwsh`)** — required to run `tools/generate-ai-configs.ps1`.
 - **Node.js / `npx`** — required only for the bundled `rad-skill-finder`
   skill's primary search path. Not required to use this kit's core
@@ -212,15 +198,12 @@ YourProject/
 ├── tools/                    ← copy the folder (generate-ai-configs.ps1)
 ├── .claude/                  ← copy the folder (generated rules/commands already included)
 ├── .github/                  ← copy the folder
-├── .cursor/                  ← copy the folder (generated rules already included)
-├── .gemini/                  ← copy the folder
-├── .kiro/                    ← copy the folder
 └── .specify/                 ← copy the folder (optional — see the Kit Structure note above)
 ```
 
 If you later add or edit a file under `.agents/rules/` or `.agents/commands/`,
 re-run `pwsh tools/generate-ai-configs.ps1` from the project root to refresh
-`.claude/rules`, `.cursor/rules` and `.claude/commands`.
+`.claude/rules` and `.claude/commands`.
 
 ### 2. Drop something to analyze into `src/`
 
@@ -272,33 +255,6 @@ the one standard taxonomy and format for every analysis this kit produces.
 | "Analyze" (`src/` is empty) | Asks: "What would you like me to analyze?" |
 | `Analyze "c:\path\to\prompt.md"` | Analyzes that file directly, no staging needed |
 | `Analyze "c:\path\to\some-folder\"` | Analyzes that folder directly |
-
-### For Qwen / Kimi (no native auto-discovery)
-
-These tools won't read `AGENTS.md` on their own — paste this in, with the
-project folder visible/attached, before anything else:
-
-```
-Bu klasörü referans alarak .agents/skills/rad-prompt-studio/ klasöründeki
-SKILL.md'yi oku, sonra references/ kökünde (alt klasörler hariç) bulunan
-her dosyayı oku — kaç tane olduğu önemli değil, hepsi bir uzmanlık
-merceği — ve hepsini aynı anda tek bir birleşik kimlik olarak üstlen.
-
-Bir analiz yapman istendiğinde, references/prompts/analysis-base-prompt.md
-dosyasını da oku ve oradaki on-kategorili taksonomi (OVERALL/CRITICAL/BUG/
-ERROR/MISSING/WARNING/ADVISORY/ADDITION/REMOVAL/MERGE/DISCARDED) ile
-Standard Finding Format'ı kullanarak analiz üret.
-
-Analiz edilecek hedef için: isteğimde açık bir dosya/klasör yolu
-belirtirsem onu direkt kullan; belirtmezsem src/ içindekini analiz et;
-src/ de boşsa ne analiz etmemi istediğimi sor.
-```
-
-Tools that auto-load their own primary file (Codex CLI's `AGENTS.md`,
-Claude Code's `.claude/CLAUDE.md`, etc.) don't need this — just open the
-project.
-
-See `.agents/rules/analysis-output.md` for the full resolution order.
 
 ---
 
@@ -364,7 +320,7 @@ open a public issue for it.
 Quick version — if you want to extend the methodology, add:
 
 1. **A new lens** → a new `.agents/skills/rad-prompt-studio/references/<lens-name>.md` following the existing lenses' ROLE/PRIORITIES/WORK MODES/RESPONSE FORMAT shape, then update `SKILL.md`'s Step 1 table and Step 3's unified taxonomy mapping.
-2. **A new rule** → `.agents/rules/your-topic.md`, then run `pwsh tools/generate-ai-configs.ps1` to regenerate `.claude/rules/` and `.cursor/rules/` — do **not** hand-edit those two folders directly.
+2. **A new rule** → `.agents/rules/your-topic.md`, then run `pwsh tools/generate-ai-configs.ps1` to regenerate `.claude/rules/` — do **not** hand-edit that folder directly.
 3. **A worked example** → a real flawed prompt plus a real analysis of it in `examples/`, following `sample-prompt.md`/`sample-analysis.md`'s shape.
 
 ### How to contribute
@@ -382,7 +338,7 @@ git push origin feat/add-something
 
 ## 🗣️ AI Commands You Can Use
 
-Open **this kit itself** as the working folder in any supported AI CLI (Claude Code, Codex, Gemini/Antigravity, Cursor) — the commands below run locally, driven by the bundled `rad-prompt-studio` skill and this kit's own `AGENTS.md`:
+Open **this kit itself** as the working folder in either supported AI CLI (Claude Code or Codex) — the commands below run locally, driven by the bundled `rad-prompt-studio` skill and this kit's own `AGENTS.md`:
 
 | You say | What happens |
 |---|---|

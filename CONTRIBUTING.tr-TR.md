@@ -34,9 +34,9 @@ konvansiyonları için `AGENTS.md`'nin "Main Guidelines" bölümüne bakın.
 
 Mevcut bir şeyi düzeltmek yerine yeni bir yetenek eklemek için:
 
-1. **Kural** → `.agents/rules/konu-adin.md`, sonra `.claude/rules/` ve `.cursor/rules/`'ı yeniden üretmek için `pwsh tools/generate-ai-configs.ps1` çalıştırın — bu iki klasörü **elle düzenlemeyin**, bir sonraki çalıştırmada üzerine yazılır.
+1. **Kural** → `.agents/rules/konu-adin.md`, sonra `.claude/rules/`'ı yeniden üretmek için `pwsh tools/generate-ai-configs.ps1` çalıştırın — bu klasörü **elle düzenlemeyin**, bir sonraki çalıştırmada üzerine yazılır.
 2. **Skill** → `.agents/skills/skill-adiniz/SKILL.md` (tek kopya, düzenlendiği tek yer — üretilecek içerik yok, ama Claude Code'un eşleşen `/skill-adiniz` komut sarmalayıcısını da alması için sonrasında `pwsh tools/generate-ai-configs.ps1` çalıştırın).
-3. **Referans** → `AGENTS.md`'de (ve framework/veritabanı-özelse `.gemini/rules/project-rules.md`'de, mevcut girdilerle tutarlı şekilde) ve `docs/proje-haritasi.md`'de bahsedin.
+3. **Referans** → `AGENTS.md`'de (ve framework/veritabanı-özelse `.claude/CLAUDE.md`'de, mevcut girdilerle tutarlı şekilde) ve `docs/proje-haritasi.md`'de bahsedin.
 
 ### Test
 

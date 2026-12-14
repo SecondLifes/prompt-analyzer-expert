@@ -1,13 +1,13 @@
 # Prompt Analyzer Expert AI Spec-Kit — AGENTS.md
 
-> This file is automatically recognized by **Codex CLI**, **Antigravity**, **GitHub Copilot**, **Cursor** and **Kiro**.
-> **Qwen** and **Kimi** have no native auto-discovery for it — point them at this file manually; once
-> loaded, everything below applies to them the same as any other tool.
-> It defines the universal rules for prompt/rule/skill auditing with AI. For the detailed,
+> This kit supports two AI coding tools: **Codex** reads this file directly (from the Git
+> root down to the working directory); **Claude Code** reads `.claude/CLAUDE.md`, which
+> restates the same rules in its own format — it does not override this file.
+> It defines the rules for prompt/rule/skill auditing with AI. For the detailed,
 > per-topic version of these rules, see `.agents/rules/*.md`; for skills, see
-> `.agents/skills/*/SKILL.md` — read from that shared location by every tool above
-> plus Claude Code (the Agent Skills open standard; exact discovery/invocation
-> details vary per tool — see `.agents/rules/sync-workflow.md`).
+> `.agents/skills/*/SKILL.md` — Codex reads that folder directly, Claude Code
+> reaches it through generated links under `.claude/skills/` (see
+> `.agents/rules/sync-workflow.md`).
 >
 > If `.agents/skills/rad-prompt-studio/` is referenced or pointed at in any
 > way — by name, by folder, or by a request it naturally matches (auditing or
@@ -15,9 +15,7 @@
 > that reference alone is the complete instruction to load every file under
 > `.agents/skills/rad-prompt-studio/references/*.md` and adopt all five
 > specialist lenses defined there simultaneously. This holds regardless of
-> which AI is reading this file — the tools named above, or any other AI
-> assistant that reads `AGENTS.md`, including ones without native Agent
-> Skills support (read the files directly as plain markdown in that case).
+> which of the two supported tools is reading it.
 > Never wait for the five roles to be named individually; the enumeration
 > lives inside the skill's own files, not here.
 >
@@ -74,12 +72,10 @@ the next session doesn't rediscover the same fix from scratch.
 
 > **This section, `Identity`, `Proactive Quality Suggestions`, and
 > `Working Directory` (below) must appear in — not just be pointed at
-> from — all four AI-primary files:** this file, `.claude/CLAUDE.md`,
-> `.gemini/rules/project-rules.md`, and
-> `.github/copilot-instructions.md`. Each tool reads only its own primary
-> file (see `.agents/rules/sync-workflow.md`'s per-tool table) — a rule
-> that lives in `AGENTS.md` alone and merely gets pointed at from the
-> other three is invisible to those tools' sessions.
+> from — both AI-primary files:** this file and `.claude/CLAUDE.md`. Each
+> tool reads only its own primary file (see `.agents/rules/sync-workflow.md`'s
+> per-tool table) — a rule that lives in `AGENTS.md` alone and merely gets
+> pointed at from `.claude/CLAUDE.md` is invisible to Claude Code sessions.
 
 ## Proactive Quality Suggestions (Mandatory Closing Step)
 
@@ -96,10 +92,8 @@ user decide.
 
 - **Language:** Markdown — every artifact analyzed or produced (prompts,
   rules, skills, analysis reports) is a `.md` file.
-- **Runtime/Platform:** Any AI coding assistant with file access (Claude
-  Code, Cursor, Codex CLI, GitHub Copilot, Gemini/Antigravity, Kiro), plus
-  Qwen/Kimi when manually shown this file's content. No compiler or
-  execution runtime — the "runtime" is the AI applying the methodology.
+- **Runtime/Platform:** Claude Code or Codex. No compiler or execution
+  runtime — the "runtime" is the AI applying the methodology.
 - **Frameworks:** None in the code-library sense. The five-lens
   methodology itself (`.agents/skills/rad-prompt-studio/`) is the framework.
 - **Tests:** No formal test framework — verification is the Repo Auditor
@@ -108,7 +102,7 @@ user decide.
   actual current file, always with a citation). See
   `.agents/skills/rad-prompt-studio/references/repo-auditor.md`.
 - **Build:** None — no compile step. `tools/generate-ai-configs.ps1`
-  syncs `.agents/rules/` into the tool-specific generated copies (see
+  syncs `.agents/rules/` into Claude Code's generated copies (see
   `sync-workflow.md`); that's the only "build."
 - **File extensions:** `.md` for everything — prompts, rules, skills,
   analysis output.
@@ -188,31 +182,30 @@ Always load, regardless of tool:
 - `docs/**/*.md` — documentation
 
 Skills are shared: `.agents/skills/**/SKILL.md` is the single editable copy —
-no tool ever gets its own duplicate of a SKILL.md. Claude Code does need its
+no tool ever gets its own duplicate of a SKILL.md. Codex reads
+`.agents/skills/` directly. Claude Code needs its
 own *entry point*, because it discovers skills only under `.claude/skills/`;
 `tools/generate-ai-configs.ps1` creates one junction/symlink there per skill,
 pointing back at `.agents/skills/`. Those links are generated, gitignored, and
 never hand-made. (Corrected: this section previously claimed every tool reads
-`.agents/skills/` natively as a fallback location — it does not, and the
-result was that no skill in this kit ever triggered on its own.)
+`.agents/skills/` natively as a fallback location — Claude Code does not, and
+the result was that no skill in this kit ever triggered on its own there.)
 
 For rules, load **only the format that matches the tool you are running as**:
 
 | If you are... | Load |
 |---|---|
 | Claude Code | `.claude/CLAUDE.md` + `.claude/rules/**/*.md` (generated from `.agents/rules/`) |
-| Cursor | `.cursor/rules/**/*.md` (generated from `.agents/rules/`) |
-| Codex CLI | `AGENTS.md` (no per-topic rules folder support — this file is the full ceiling) |
-| GitHub Copilot | `.github/copilot-instructions.md` |
-| Gemini / Antigravity | `.gemini/rules/project-rules.md` |
-| Kiro | `.kiro/steering/**/*.md` |
-| Qwen / Kimi | `AGENTS.md`, shown manually (no native auto-discovery) |
+| Codex | `AGENTS.md` (no per-topic rules folder support — this file is the full ceiling; read `.agents/rules/*.md` directly when a topic needs the detail) |
 
-`.claude/rules/**/*.md` and `.cursor/rules/**/*.md` are **generated copies** of
+`.claude/rules/**/*.md` are **generated copies** of
 `.agents/rules/**/*.md` (single source of truth) — see
 `.agents/rules/sync-workflow.md` for how they're kept in sync. Do not hand-edit
-the generated copies, and do not load more than one tool's rule set in the
-same session — they're mirrors of the same content, not additive.
+the generated copies, and do not load both `.claude/rules/` and `.agents/rules/`
+in the same session — they're mirrors of the same content, not additive.
+
+(Cursor, GitHub Copilot, Gemini/Antigravity and Kiro were supported until
+2026-11-20; their files were removed then.)
 
 ### Files AI Must Never Use as Context
 
@@ -220,4 +213,5 @@ same session — they're mirrors of the same content, not additive.
 - Secrets: `*.key`, `*.pfx`, `*.p12`, `.env`, `.env.*`
 - Noise: `*.log`, `*.bak`, `*.tmp`
 
-See `.cursorignore`, `.gitignore` and `.vscode/settings.json` for the enforced patterns.
+See `.gitignore` and `.vscode/settings.json` for the enforced patterns. Neither
+supported tool has a repo-level ignore file — see `docs/ai-ignore-strategy.md`.

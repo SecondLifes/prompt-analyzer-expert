@@ -6,7 +6,7 @@
 
 ## Bu kit nedir, ne değildir
 
-**Nedir:** Bir prompt/kural/skill **denetim ve tasarım metodolojisi** spec-kit'i — herhangi bir AI aracına, beş uzmanlık merceğini aynı anda üstlenip bir prompt/sistem/skill'i analiz etmeyi, bulgu sınıflandırmayı ve (onay alınırsa) revize etmeyi öğretir. `.claude/skills/rad-prompt-studio/`'nun (workspace'in kendi iç aracı) taşınabilir, bağımsız dağıtılabilir versiyonudur.
+**Nedir:** Bir prompt/kural/skill **denetim ve tasarım metodolojisi** spec-kit'i — desteklenen iki AI aracına (Claude Code ve Codex), beş uzmanlık merceğini aynı anda üstlenip bir prompt/sistem/skill'i analiz etmeyi, bulgu sınıflandırmayı ve (onay alınırsa) revize etmeyi öğretir. `.claude/skills/rad-prompt-studio/`'nun (workspace'in kendi iç aracı) taşınabilir, bağımsız dağıtılabilir versiyonudur.
 
 **Ne değildir:**
 - Kod üreten bir kit değil — çıktısı analiz raporları ve (onaylanırsa) revize edilmiş prompt/kural içeriğidir, çalıştırılabilir yazılım değil.
@@ -14,7 +14,7 @@
 
 ## Mimari — tek cümlede
 
-Kuralların, komutların ve becerilerin (skills) **gerçek içeriği sadece `.agents/` altında yaşar**; `.claude/`, `.cursor/` klasörlerindeki kural dosyaları oradan **otomatik üretilir**. Nedeni ve mekanizması: [.agents/rules/sync-workflow.md](../.agents/rules/sync-workflow.md).
+Kuralların, komutların ve becerilerin (skills) **gerçek içeriği sadece `.agents/` altında yaşar**; `.claude/rules` ve `.claude/commands` oradan **otomatik üretilir**, `.claude/skills` ise `.agents/skills`'e junction/symlink'tir (elle düzenlenmez). Cursor, Copilot, Gemini/Antigravity ve Kiro desteği 2026-11-20'de kaldırıldı. Nedeni ve mekanizması: [.agents/rules/sync-workflow.md](../.agents/rules/sync-workflow.md).
 
 Bu kite özgü ikinci bir akış var — **analiz girdi/çıktı akışı**: `src/`'e bırakılan içerik → beş-mercek kimliğiyle analiz → `src/analysis/`'e `{ai_adı}_v{numara}.md` olarak kayıt. Bkz. [.agents/rules/analysis-output.md](../.agents/rules/analysis-output.md).
 
@@ -24,7 +24,7 @@ Bu kite özgü ikinci bir akış var — **analiz girdi/çıktı akışı**: `sr
 
 | Dosya | Ne işe yarar |
 |---|---|
-| `AGENTS.md` | Codex CLI, Cursor, GitHub Copilot, Gemini/Antigravity, Kiro ve (manuel olarak) Qwen/Kimi'nin okuduğu evrensel kural özeti — Identity, Skill Check, Working Directory, Proactive Quality Suggestions, `rad-prompt-studio` skill'inin tetikleyici paragrafı. |
+| `AGENTS.md` | Codex'in **doğrudan okuduğu** (Git kökünden çalışma klasörüne kadar) kural özeti — Identity, Skill Check, Working Directory, Proactive Quality Suggestions, `rad-prompt-studio` skill'inin tetikleyici paragrafı. |
 | `README.md` / `README.tr-TR.md` | İnsan okuyucu için tanıtım — paralel doldurulmuş İngilizce/Türkçe çift, aynı "Prompt Analyzer Expert" başlığı (ayrı Türkçe başlık yok). Dosya adı nokta-ayraçlı. Rozet satırında ve footer'da `ACKNOWLEDGMENTS.md`/`.tr-TR.md`'ye link var; üç HTML-yorum resim placeholder'ı (`docs/images/overview.png`, `core-features.png`, `design-philosophy.png`) ve gerçek içerikli bir "🎯 Design & Philosophy" / "Tasarım ve Felsefe" bölümü içeriyor. |
 | `settings.json` | Bu kitin kendi çalışma-zamanı ayarları — commit'lenir. Şu an sadece `versioning.current_version` (semver) tutuyor; şema `.agents/rules/kit-settings.md`'de. |
 | `ACKNOWLEDGMENTS.md` / `ACKNOWLEDGMENTS.tr-TR.md` | Bu kitin dayandığı açık kaynak/ticari/referans kaynakları için "teşekkürler" sayfası — README'nin rozet satırı, indeksi ve footer'ından link verilir. Bu kitin metodolojisi özgün olduğundan Open Source/Commercial tabloları büyük ölçüde boş; asıl içerik Referanslar bölümünde (workspace'in kendi beş-mercek sistemi, Agent Skills açık standardı, `npx skills`/vercel-labs ekosistemi). |
@@ -32,7 +32,7 @@ Bu kite özgü ikinci bir akış var — **analiz girdi/çıktı akışı**: `sr
 | `CODE_OF_CONDUCT.md` | Contributor Covenant v1.4 — Türkçe çevirisi kasıtlı olarak yok. |
 | `CONTRIBUTING.md` / `CONTRIBUTING.tr-TR.md` | "Contributing to Prompt Analyzer Expert" — hata bildirimi, PR süreci, teknik standartlar. |
 | `SECURITY.md` / `SECURITY.tr-TR.md` | Güvenlik açığı bildirme süreci — `:white_check_mark:`/`:x:` kullanan Supported Versions tablosu. |
-| `.gitignore` / `.cursorignore` | Genel (dil-agnostik) desenler — bu kitte derleme çıktısı yok, sadece IDE/secret/log gürültüsü hariç tutulur. |
+| `.gitignore` | Genel (dil-agnostik) desenler — bu kitte derleme çıktısı yok, sadece IDE/secret/log gürültüsü hariç tutulur. |
 
 ## `.agents/` — Tek Kaynak
 
@@ -70,10 +70,7 @@ Bu kite özgü ikinci bir akış var — **analiz girdi/çıktı akışı**: `sr
 | `.claude/CLAUDE.md` | Elle yazılır | Claude Code'un otomatik okuduğu kök talimat — Identity/Skill Check/Working Directory/Proactive Quality Suggestions burada da birebir var (AGENTS.md'ye referans değil, Claude Code AGENTS.md'yi okumuyor). |
 | `.claude/settings.json` | Elle yazılır | İzin ayarları. |
 | `.claude/rules/*.md`, `.claude/commands/*.md` | ⚙️ **Üretilmiş** | `.agents/rules`, `.agents/commands`'ın kopyası + her skill için `/rad-prompt-studio`, `/rad-skill-finder` vb. komut sarmalayıcıları. |
-| `.cursor/rules/*.md` | ⚙️ **Üretilmiş** | `.agents/rules/`'ın Cursor formatındaki kopyası. |
-| `.gemini/rules/project-rules.md` | Elle yazılır | Gemini/Antigravity için kısa özet — Identity/Skill Check/Working Directory/Proactive Quality Suggestions dahil. |
-| `.github/copilot-instructions.md` | Elle yazılır | GitHub Copilot ön-prompt'u — aynı dört zorunlu bölüm dahil, artı beş-mercek metodolojisine özel "What NOT to do" listesi. |
-| `.kiro/steering/*.md` (4 dosya) | Elle yazılır | `product.md` (amaç/hedef kitle), `tech.md` (Markdown "stack"ı, VERIFICATION PROTOCOL test yerine), `structure.md` (src/ → src/analysis/ akışı), `frameworks.md` (beş-mercek metodolojisinin karar ağacı). |
+| `.claude/skills/<ad>` | ⚙️ **Üretilmiş** | `.agents/skills/<ad>`'a junction/symlink — Claude Code skill'leri yalnız buradan keşfeder; gitignore'da, elle düzenlenmez. (Codex `.agents/skills/`'i doğrudan okur.) |
 | `.specify/*.md` | Elle yazılır | Spec-driven şablonlar — dil-agnostik, değişmedi. |
 | `.vscode/settings.json` | Elle yazılır | Genel excludes. |
 
@@ -82,7 +79,7 @@ Bu kite özgü ikinci bir akış var — **analiz girdi/çıktı akışı**: `sr
 | Dosya | Ne işe yarar |
 |---|---|
 | `register.bat` | Bu kiti makine-geneli `.rad` registry'sine kaydeder — kendi kayıt mantığını taşımaz, sadece hub kökündeki symlink üzerinden workspace'in kendi `rad.ps1`'ini `-Action Register` ile çağırır. Hub kurulu değilse sadece "Hub kurulu değil." der, durur. `-Name` ile farklı ad, `-Unregister` ile kayıt silme. Kit taşınınca/yeniden klonlanınca tekrar çalıştırılmalı. |
-| `generate-ai-configs.ps1` | `.agents/rules`, `.agents/commands`'ı `.claude/`, `.cursor/`'a senkronlar; her `.agents/skills/*` için `/​<skill-adı>` komut sarmalayıcısı üretir. |
+| `generate-ai-configs.ps1` | `.agents/rules`, `.agents/commands`'ı `.claude/`'a senkronlar, `.claude/skills/` link'lerini kurar; her `.agents/skills/*` için `/​<skill-adı>` komut sarmalayıcısı üretir. |
 
 ## `docs/`
 

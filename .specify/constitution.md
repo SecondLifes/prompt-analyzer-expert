@@ -6,10 +6,9 @@
 
 Every artifact this kit analyzes or produces is **Markdown** — prompts,
 rule files, skills, analysis reports. There is no compiler and no
-execution runtime: the "runtime" is any AI coding assistant with file
-access (Claude Code, Cursor, Codex CLI, GitHub Copilot, Gemini/
-Antigravity, Kiro; Qwen/Kimi when shown `AGENTS.md` manually) applying the
-methodology. The framework, in the only sense that applies here, is the
+execution runtime: the "runtime" is one of the two supported AI coding
+assistants (Claude Code or Codex) applying the methodology. The
+framework, in the only sense that applies here, is the
 **five-lens identity** in `.agents/skills/rad-prompt-studio/`.
 
 Because there is no code, the usual code-shaped principles (SOLID,

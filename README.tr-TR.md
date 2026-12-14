@@ -2,16 +2,10 @@
 
 <div align="center">
 
-**Herhangi bir AI kodlama aracına beş-mercekli, kanıt-temelli prompt/kural/skill denetimi getirmek için kural, *skill* ve *steering*'lerden oluşan bir ekosistem.**
+**Herhangi bir AI kodlama aracına beş-mercekli, kanıt-temelli prompt/kural/skill denetimi getirmek için kural ve *skill*'lerden oluşan bir ekosistem.**
 
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](https://www.apache.org/licenses/LICENSE-2.0)
-[![GitHub Copilot](https://img.shields.io/badge/GitHub%20Copilot-Ready-blue?logo=github)](https://github.com/features/copilot)
-[![Cursor](https://img.shields.io/badge/Cursor-Rules-purple)](https://cursor.sh)
 [![Claude](https://img.shields.io/badge/Claude-Code-brown?logo=anthropic)](https://claude.ai)
-[![Gemini](https://img.shields.io/badge/Gemini-Skills-orange?logo=google)](https://gemini.google.com)
-[![Kiro](https://img.shields.io/badge/Kiro-Steering-teal)](https://kiro.dev)
-[![Qwen](https://img.shields.io/badge/Qwen-AGENTS.md-purple)](https://chat.qwen.ai)
-[![Kimi](https://img.shields.io/badge/Kimi-AGENTS.md-lightgrey)](https://kimi.moonshot.cn)
 
 *[🇬🇧 English](README.md) · [Katkıda Bulunma](CONTRIBUTING.tr-TR.md) · [Davranış Kuralları](CODE_OF_CONDUCT.md) · [Güvenlik](SECURITY.tr-TR.md)*
 
@@ -61,20 +55,17 @@
 
 ## 🤖 Desteklenen AI Araçları
 
+Bu kit yalnız iki aracı destekler: Claude Code ve Codex. (Cursor, GitHub Copilot,
+Gemini/Antigravity ve Kiro dosyaları 2026-11-20'de kaldırıldı.)
+
 | Araç | Yapılandırma Dosyası | Nasıl Çalışır |
 |---|---|---|
-| **GitHub Copilot** | `.github/copilot-instructions.md` | Workspace/Chat'e enjekte edilen ön-prompt |
-| **Cursor** | `.cursor/rules/*.md` (üretilmiş) | Bağlama göre yüklenen kurallar |
 | **Claude Code** | `.claude/` (kurallar üretilmiş, skill'ler paylaşımlı) | Bağlama göre kurallar ve terminalde skill'ler |
-| **Codex CLI** | `AGENTS.md` | Doğrudan okur, özel klasöre gerek yok |
-| **Google Gemini / Antigravity** | `.gemini/rules/project-rules.md` | `AGENTS.md` gibi özetlenmiş kurallar |
-| **Kiro AI** | `.kiro/steering/*.md` | Stack ve mimari kısıtlamaları |
-| **Qwen / Kimi** | `AGENTS.md` (manuel) | Native otomatik keşif yok — yukarıdaki araçların aksine, `AGENTS.md`'yi elle göstermeniz gerekir |
-| **Herhangi bir AI** | `AGENTS.md` | Evrensel kurallar (proje kökü) |
-| **Yukarıdakilerin hepsi** | `.agents/skills/*/SKILL.md` | Paylaşımlı skill'ler — Agent Skills açık standardı, her araç için tek kopya |
+| **Codex** | `AGENTS.md`, `.agents/skills/` | İkisini de doğrudan okur, üretilmiş kopya gerekmez |
+| **İkisi de** | `.agents/skills/*/SKILL.md` | Paylaşımlı skill'ler — Agent Skills açık standardı, her araç için tek kopya |
 
 > Kurallar ve komutların tek kaynağı `.agents/rules/` ve `.agents/commands/`'tır;
-> `.claude/rules`, `.cursor/rules` ve `.claude/commands` oradan
+> `.claude/rules` ve `.claude/commands` oradan
 > `tools/generate-ai-configs.ps1` ile üretilir — bkz.
 > `.agents/rules/sync-workflow.md`.
 
@@ -118,11 +109,11 @@ Tam kurallar: `.agents/skills/rad-prompt-studio/SKILL.md` ve `references/*.md`.
 ```
 prompt-analyzer-expert/
 │
-├── AGENTS.md                        # 🌐 Evrensel kurallar (Codex, Copilot, Kiro, Antigravity, Gemini)
+├── AGENTS.md                        # 🌐 Codex doğrudan okur; CLAUDE.md aynı kuralları tekrarlar
 │
 ├── .agents/                         # 📦 TEK KAYNAK — sadece burada düzenle
 │   ├── rules/
-│   │   ├── sync-workflow.md         # Bu çoklu-araç kurulumunun senkron mantığı — önce bunu oku
+│   │   ├── sync-workflow.md         # .agents/ → .claude senkron mantığı — önce bunu oku
 │   │   └── analysis-output.md       # src/ (girdi) → src/analysis/ (çıktı) akışı, {ai_adı}_v{numara}.md kuralı
 │   ├── commands/
 │   │   └── review.md                # Slash-komut kaynağı: /review
@@ -145,13 +136,10 @@ prompt-analyzer-expert/
 │       └── rad-web-scraping/        # Bundle — web scraping / yapılandırılmış veri çıkarma
 │
 ├── tools/
-│   └── generate-ai-configs.ps1      # .claude/rules, .cursor/rules, .claude/commands'ı yeniden üretir
+│   └── generate-ai-configs.ps1      # .claude/rules, .claude/commands'ı yeniden üretir
 │
 ├── .claude/                         # Claude Code — CLAUDE.md, üretilmiş kurallar/komutlar
-├── .github/                         # GitHub Copilot ön-prompt'u
-├── .cursor/                         # Cursor — üretilmiş kurallar
-├── .gemini/                         # Gemini/Antigravity özeti
-├── .kiro/                           # Kiro steering dokümanları
+# CI iş akışları
 ├── .specify/                        # AI-destekli spec şablonları — docs/prompt-analyzer-expert-analysis.md'deki
 │                                     # Warning bulgusuna bakın: hâlâ katmanlı uygulama koduna göre şekillenmiş, gevşek kullanın
 │
@@ -172,7 +160,7 @@ prompt-analyzer-expert/
 
 ## 🔧 Ön Koşullar
 
-- **Dosya erişimi olan herhangi bir AI kodlama aracı** (Claude Code, Cursor, Codex CLI, GitHub Copilot, Gemini/Antigravity, Kiro) — ya da `AGENTS.md`'nin içeriği elle gösterildiğinde Qwen/Kimi.
+- **Claude Code ya da Codex** — bu kitin desteklediği iki AI kodlama aracı.
 - **PowerShell 7+ (`pwsh`)** — `tools/generate-ai-configs.ps1`'i çalıştırmak için gerekli.
 - **Node.js / `npx`** — sadece paketlenmiş `rad-skill-finder` skill'inin birincil arama yolu için gerekli. Bu kitin çekirdek metodolojisini kullanmak için şart değil; yoksa `rad-skill-finder` web-tabanlı arama adımlarına düşer.
 
@@ -190,15 +178,12 @@ ProjenBu/
 ├── tools/                    ← klasörü kopyala (generate-ai-configs.ps1)
 ├── .claude/                  ← klasörü kopyala (üretilmiş kurallar/komutlar zaten dahil)
 ├── .github/                  ← klasörü kopyala
-├── .cursor/                  ← klasörü kopyala (üretilmiş kurallar zaten dahil)
-├── .gemini/                  ← klasörü kopyala
-├── .kiro/                    ← klasörü kopyala
 └── .specify/                 ← klasörü kopyala (opsiyonel — yukarıdaki Kit Yapısı notuna bakın)
 ```
 
 `.agents/rules/` veya `.agents/commands/` altında sonradan bir dosya
 ekler/düzenlersen, proje kökünden `pwsh tools/generate-ai-configs.ps1`
-komutunu yeniden çalıştırarak `.claude/rules`, `.cursor/rules` ve
+komutunu yeniden çalıştırarak `.claude/rules` ve
 `.claude/commands`'ı tazele.
 
 ### 2. `src/`'e analiz edilecek bir şey bırak
@@ -256,31 +241,6 @@ AI'nin aynı hedefi analiz ettiği sonuçları uzlaştırmak için, bkz.
 
 Tam çözümleme sırası için bkz. `.agents/rules/analysis-output.md`.
 
-### Qwen / Kimi için (native otomatik keşif yok)
-
-Bu araçlar `AGENTS.md`'yi kendiliğinden okumaz — proje klasörü görünür/eklenmiş
-olarak, başka bir şey yapmadan önce şunu yapıştırın:
-
-```
-Bu klasörü referans alarak .agents/skills/rad-prompt-studio/ klasöründeki
-SKILL.md'yi oku, sonra references/ kökünde (alt klasörler hariç) bulunan
-her dosyayı oku — kaç tane olduğu önemli değil, hepsi bir uzmanlık
-merceği — ve hepsini aynı anda tek bir birleşik kimlik olarak üstlen.
-
-Bir analiz yapman istendiğinde, references/prompts/analysis-base-prompt.md
-dosyasını da oku ve oradaki on-kategorili taksonomi (OVERALL/CRITICAL/BUG/
-ERROR/MISSING/WARNING/ADVISORY/ADDITION/REMOVAL/MERGE/DISCARDED) ile
-Standard Finding Format'ı kullanarak analiz üret.
-
-Analiz edilecek hedef için: isteğimde açık bir dosya/klasör yolu
-belirtirsem onu direkt kullan; belirtmezsem src/ içindekini analiz et;
-src/ de boşsa ne analiz etmemi istediğimi sor.
-```
-
-Kendi birincil dosyasını otomatik yükleyen araçlar (Codex CLI'nin
-`AGENTS.md`'si, Claude Code'un `.claude/CLAUDE.md`'si vb.) buna ihtiyaç
-duymaz — sadece projeyi açmanız yeterli.
-
 ---
 
 ## 💡 Örnek Uygulama
@@ -319,7 +279,7 @@ bakın — bunun için herkese açık bir issue açmayın.
 Kısa versiyon — metodolojiyi genişletmek istiyorsan ekle:
 
 1. **Yeni bir mercek** → mevcut merceklerin ROLE/PRIORITIES/WORK MODES/RESPONSE FORMAT şeklini takip eden yeni bir `.agents/skills/rad-prompt-studio/references/<mercek-adı>.md`, sonra `SKILL.md`'nin Step 1 tablosunu ve Step 3'ün birleşik taksonomi eşlemesini güncelle.
-2. **Yeni bir kural** → `.agents/rules/konu-adin.md`, sonra `.claude/rules/` ve `.cursor/rules/`'ı yeniden üretmek için `pwsh tools/generate-ai-configs.ps1` çalıştır — bu iki klasörü **elle düzenleme**.
+2. **Yeni bir kural** → `.agents/rules/konu-adin.md`, sonra `.claude/rules/`'ı yeniden üretmek için `pwsh tools/generate-ai-configs.ps1` çalıştır — bu klasörü **elle düzenleme**.
 3. **Yeni bir örnek** → `sample-prompt.md`/`sample-analysis.md`'nin şeklini takip eden, gerçek kusurlu bir prompt + gerçek analizi, `examples/`'a.
 
 ### Nasıl katkıda bulunulur
@@ -337,7 +297,7 @@ git push origin feat/bir-sey-ekle
 
 ## 🗣️ Kullanabileceğiniz AI Komutları
 
-**Bu kit'in kendisini** çalışma klasörü olarak herhangi bir desteklenen AI CLI ile açın (Claude Code, Codex, Gemini/Antigravity, Cursor) — aşağıdaki komutlar, pakete gömülü `rad-prompt-studio` skill'i ve kit'in kendi `AGENTS.md`'si üzerinden yerel çalışır:
+**Bu kit'in kendisini** çalışma klasörü olarak desteklenen iki AI CLI'dan biriyle açın (Claude Code ya da Codex) — aşağıdaki komutlar, pakete gömülü `rad-prompt-studio` skill'i ve kit'in kendi `AGENTS.md`'si üzerinden yerel çalışır:
 
 | Siz derseniz | Ne olur |
 |---|---|

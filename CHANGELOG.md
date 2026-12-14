@@ -32,6 +32,44 @@ that break something else in the kit.
 
 ## [Unreleased]
 
+<!-- 2026-11-20, Claude Code and Codex only -->
+
+### Removed
+
+Owner decision (2026-11-20): only Claude Code and Codex are supported; Cursor,
+GitHub Copilot, Gemini/Antigravity, Kiro and the manually-shown Qwen/Kimi path
+are dropped.
+
+- `.cursor/rules/analysis-output.mdc`, `.cursor/rules/kit-settings.mdc`,
+  `.cursor/rules/local-machine-registry.mdc`, `.cursor/rules/sync-workflow.mdc`
+  — generated Cursor rule copies.
+- `.cursorignore` — Cursor indexing exclusions; protected nothing for Codex or
+  Claude Code.
+- `GEMINI.md`, `.gemini/rules/project-rules.md` — Gemini/Antigravity entry
+  point and summary.
+- `.github/copilot-instructions.md` — Copilot pre-prompt.
+- `.kiro/steering/frameworks.md`, `.kiro/steering/product.md`,
+  `.kiro/steering/structure.md`, `.kiro/steering/tech.md` — Kiro steering docs.
+
+### Changed
+
+- `tools/generate-ai-configs.ps1` no longer generates `.cursor/rules`; its only
+  targets are `.claude/rules`, `.claude/commands` and the `.claude/skills`
+  links. `tools/verify-kit.ps1` lost its Cursor rule-extension check.
+- `AGENTS.md`, `.claude/CLAUDE.md`, `.agents/rules/sync-workflow.md`,
+  `README.md`/`README.tr-TR.md`, `CONTRIBUTING.md`/`CONTRIBUTING.tr-TR.md`,
+  `.specify/constitution.md`, `docs/ai-ignore-strategy.md`,
+  `docs/proje-haritasi.md` and `rad-prompt-studio`'s analysis prompt now
+  describe exactly two tools. The "four AI-primary files" rule is now "both
+  AI-primary files" (`AGENTS.md`, `.claude/CLAUDE.md`). Where Codex reads was
+  checked against the official docs (learn.chatgpt.com, openai/codex
+  rust-v0.165.0): `AGENTS.md` from the Git root down to the working directory,
+  skills from `.agents/skills/`; there is no repo-level ignore file
+  (`deny_read` exists only in user/admin configuration).
+- `src/` (analysis input snapshots, including the `blank-scaffold` copy under
+  `src/rad-template-builder/`) was deliberately left untouched: it is staged
+  input, not this kit's own tool layout.
+
 ### Added
 
 - `.agents/skills/rad-code-fix/` — bundled copy of the workspace's own

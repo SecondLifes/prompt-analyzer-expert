@@ -75,7 +75,7 @@ improvement silently; let the user decide.
 
 ## Project Stack
 - **Language:** Markdown — prompts, rules, skills, and analysis reports
-- **Native IDE/Runtime:** Any AI coding assistant with file access
+- **Native IDE/Runtime:** Claude Code or Codex (the two supported tools)
 - **Main Frameworks:** None — the five-lens methodology
   (`.agents/skills/rad-prompt-studio/`) is the framework
 - **Tests:** No formal test framework — verification is the Repo Auditor
@@ -108,7 +108,7 @@ improvement silently; let the user decide.
 
 `.claude/rules/*.md` and `.claude/commands/*.md` are **generated** copies of
 `.agents/rules/*.md` and `.agents/commands/*.md` (the real source of truth,
-shared with Cursor). Never hand-edit a file directly under `.claude/rules/` or
+shared with Codex). Never hand-edit a file directly under `.claude/rules/` or
 `.claude/commands/` — edit the corresponding file under `.agents/` instead,
 then immediately run:
 
@@ -116,8 +116,10 @@ then immediately run:
 pwsh tools/generate-ai-configs.ps1
 ```
 
-Skills (`.agents/skills/*/SKILL.md`) need no such step — read/write them
-directly, no copy exists elsewhere. Full rationale: `.agents/rules/sync-workflow.md`.
+Skills (`.agents/skills/*/SKILL.md`) are edited only there — no content copy
+exists elsewhere. Codex reads `.agents/skills/` directly; `.claude/skills/` holds
+generated junctions to it (the same generator run creates them), never
+hand-edited. Full rationale: `.agents/rules/sync-workflow.md`.
 
 ## Spec-Driven Workflow (Optional)
 
