@@ -8,7 +8,7 @@ Bu projeye katılarak [Davranış Kuralları](CODE_OF_CONDUCT.md)'na uymayı kab
 
 ### Hata Bildirimi
 
-* Hatanın daha önce bildirilip bildirilmediğini görmek için [issue tracker]([FILL IN: repo URL]/issues)'ı kontrol edin.
+* Hatanın daha önce bildirilip bildirilmediğini görmek için [issue tracker](https://github.com/SecondLifes/prompt-analyzer-expert/issues)'ı kontrol edin.
 * Bildirilmemişse yeni bir issue açın. Sorunu net bir şekilde tanımlayın ve tekrar üretme adımlarını ekleyin.
 
 ### İyileştirme Önerileri
@@ -29,8 +29,7 @@ Bu projeye katılarak [Davranış Kuralları](CODE_OF_CONDUCT.md)'na uymayı kab
 
 Bu kitin kendi konvansiyonları katkılar için teknik standarttır — aynı
 kuralların iki kopyası arasında sapma olmaması için burada tekrarlanmıyor.
-[FILL IN: bu stack]'in isimlendirme, hata yönetimi ve mimari
-konvansiyonları için `AGENTS.md`'nin "Main Guidelines" bölümüne bakın.
+Bu kitin konvansiyonları için `AGENTS.md`'ye bakın.
 
 Mevcut bir şeyi düzeltmek yerine yeni bir yetenek eklemek için:
 
@@ -44,5 +43,5 @@ Mevcut bir şeyi düzeltmek yerine yeni bir yetenek eklemek için:
 
 ## İletişim
 
-* Hatalar, sorular ve öneriler için [issue tracker]([FILL IN: repo URL]/issues)'ı kullanın.
+* Hatalar, sorular ve öneriler için [issue tracker](https://github.com/SecondLifes/prompt-analyzer-expert/issues)'ı kullanın.
 * Tüm katkıda bulunanlara ve yöneticilere saygı gösterin — bkz. [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
