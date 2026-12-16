@@ -41,6 +41,7 @@ that break something else in the kit.
 
 ### Removed
 
+- Tracked working copies and analysis reports under `src/`; the folder is a local drop box and is now ignored except `src/README.md`.
 Owner decision (2026-11-20): only Claude Code and Codex are supported; Cursor,
 GitHub Copilot, Gemini/Antigravity, Kiro and the manually-shown Qwen/Kimi path
 are dropped.
