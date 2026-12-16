@@ -40,3 +40,10 @@ analysis/
 # full second copy of every skill, which is exactly the duplicate source of
 # truth this whole scheme exists to prevent.
 .claude/skills/
+
+# src/ is a drop box for files to analyze; only its README is part of the kit.
+/src/*
+!/src/README.md
+!/src/analysis/
+/src/analysis/*
+!/src/analysis/README.md
