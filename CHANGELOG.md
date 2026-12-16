@@ -90,6 +90,7 @@ are dropped.
 
 ### Fixed
 
+- Removed README embeds of banner images that were never generated; the prompts stay in `Prompts/`.
 - `tools/verify-kit.ps1`: the placeholder check no longer reads `CHANGELOG.md` and `docs/*-analysis.md`.
 - Unfilled repo links in `CONTRIBUTING` and `SECURITY`, and a map reference to the removed `Prompts/system/`.
 - **Claude Code could not discover any of this kit's skills.** It looks only
