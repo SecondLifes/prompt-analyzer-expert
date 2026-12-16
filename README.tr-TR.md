@@ -9,8 +9,6 @@
 
 *[🇬🇧 English](README.md) · [Katkıda Bulunma](CONTRIBUTING.tr-TR.md) · [Davranış Kuralları](CODE_OF_CONDUCT.md) · [Güvenlik](SECURITY.tr-TR.md)*
 
-![Genel Bakış](docs/images/overview.png)
-
 </div>
 
 ## 📋 İçindekiler
@@ -73,8 +71,6 @@ GitHub Copilot ve Kiro dosyaları 2026-11-20'de kaldırıldı.)
 ---
 
 ## 🌟 AI'ya Öğretilen Ana Kurallar
-
-![Temel Özellikler](docs/images/core-features.png)
 
 ### Kanıt, Otoriteden Önce Gelir
 
@@ -254,8 +250,6 @@ yedeği, her biri somut bir düzeltme önerisiyle birlikte. RESPONSE FORMAT'ın
 gerçek içeriğe uygulandığında neye benzediğini görmek için bakın.
 
 ---
-
-![Tasarım ve Felsefe](docs/images/design-philosophy.png)
 
 ## 🚫 AI Ignore / Bağlam Kontrol Listesi
 

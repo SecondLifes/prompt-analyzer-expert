@@ -10,8 +10,6 @@
 
 *[🇹🇷 Türkçe](README.tr-TR.md) · [Contributing](CONTRIBUTING.md) · [Code of Conduct](CODE_OF_CONDUCT.md) · [Security](SECURITY.md) · [Acknowledgments](ACKNOWLEDGMENTS.md)*
 
-![Overview](docs/images/overview.png)
-
 </div>
 
 ## 📋 Index
@@ -90,8 +88,6 @@ GitHub Copilot and Kiro files were removed on 2026-11-20.)
 ---
 
 ## 🌟 Main Guidelines Taught to AI
-
-![Core Features](docs/images/core-features.png)
 
 ### Evidence Over Authority
 
@@ -271,8 +267,6 @@ what the RESPONSE FORMAT actually looks like applied to real content.
 ---
 
 ## 🎯 Design & Philosophy
-
-![Design & Philosophy](docs/images/design-philosophy.png)
 
 **Verified, not assumed.**
 

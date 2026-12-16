@@ -25,7 +25,7 @@ Bu kite özgü ikinci bir akış var — **analiz girdi/çıktı akışı**: `sr
 | Dosya | Ne işe yarar |
 |---|---|
 | `AGENTS.md` | Codex'in **doğrudan okuduğu** (Git kökünden çalışma klasörüne kadar) kural özeti — Identity, Skill Check, Working Directory, Proactive Quality Suggestions, `rad-prompt-studio` skill'inin tetikleyici paragrafı. |
-| `README.md` / `README.tr-TR.md` | İnsan okuyucu için tanıtım — paralel doldurulmuş İngilizce/Türkçe çift, aynı "Prompt Analyzer Expert" başlığı (ayrı Türkçe başlık yok). Dosya adı nokta-ayraçlı. Rozet satırında ve footer'da `ACKNOWLEDGMENTS.md`/`.tr-TR.md`'ye link var; üç HTML-yorum resim placeholder'ı (`docs/images/overview.png`, `core-features.png`, `design-philosophy.png`) ve gerçek içerikli bir "🎯 Design & Philosophy" / "Tasarım ve Felsefe" bölümü içeriyor. |
+| `README.md` / `README.tr-TR.md` | İnsan okuyucu için tanıtım — paralel doldurulmuş İngilizce/Türkçe çift, aynı "Prompt Analyzer Expert" başlığı (ayrı Türkçe başlık yok). Dosya adı nokta-ayraçlı. Rozet satırında ve footer'da `ACKNOWLEDGMENTS.md`/`.tr-TR.md`'ye link var; gerçek içerikli bir "🎯 Design & Philosophy" / "Tasarım ve Felsefe" bölümü içeriyor. |
 | `settings.json` | Bu kitin kendi çalışma-zamanı ayarları — commit'lenir. Şu an sadece `versioning.current_version` (semver) tutuyor; şema `.agents/rules/kit-settings.md`'de. |
 | `ACKNOWLEDGMENTS.md` / `ACKNOWLEDGMENTS.tr-TR.md` | Bu kitin dayandığı açık kaynak/ticari/referans kaynakları için "teşekkürler" sayfası — README'nin rozet satırı, indeksi ve footer'ından link verilir. Bu kitin metodolojisi özgün olduğundan Open Source/Commercial tabloları büyük ölçüde boş; asıl içerik Referanslar bölümünde (workspace'in kendi beş-mercek sistemi, Agent Skills açık standardı, `npx skills`/vercel-labs ekosistemi). |
 | `LICENSE` | Apache License 2.0 — APPENDIX'teki `Copyright 2026 Emrah BAŞPINAR - Recep Eymen BAŞPINAR` `template-vars.json`'dan dolduruldu, gövde metni değiştirilmedi. |
@@ -87,7 +87,7 @@ Bu kite özgü ikinci bir akış var — **analiz girdi/çıktı akışı**: `sr
 | `proje-haritasi.md` | Bu dosya. |
 | `ai-ignore-strategy.md` | AI bağlam dahil etme/hariç tutma stratejisi. |
 | `prompt-analyzer-expert-analysis.md` | Beş-mercek öz-denetimi (Step 11'de üretilir). |
-| `Prompts/image-prompts.md` / `.tr-TR.md` | README banner'ları için 3 AI-görsel-üretim prompt'u — kendi başına yeterli, kite özgü sanat yönetimi: **"Spektrum Odası"** (karanlık optik gözlemevi; tek beyaz ışının kristal prizmada beş mor-cyan ışına ayrılması = beş mercek; robot/maskot/klavye yok). Eski paylaşılan temel-prompt şeması emekliye ayrıldı. README'lerdeki (EN+TR) görsel etiketleri artık açık; PNG'ler üretilip `docs/images/`e inince görünürler. |
+| `Prompts/image-prompts.md` / `.tr-TR.md` | README banner'ları için 3 AI-görsel-üretim prompt'u — kendi başına yeterli, kite özgü sanat yönetimi: **"Spektrum Odası"** (karanlık optik gözlemevi; tek beyaz ışının kristal prizmada beş mor-cyan ışına ayrılması = beş mercek; robot/maskot/klavye yok). Eski paylaşılan temel-prompt şeması emekliye ayrıldı. Görseller henüz üretilmedi; README'lerde görsel gömmesi yok. |
 
 ## `examples/`
 
