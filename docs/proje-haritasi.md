@@ -78,7 +78,6 @@ Bu kite özgü ikinci bir akış var — **analiz girdi/çıktı akışı**: `sr
 
 | Dosya | Ne işe yarar |
 |---|---|
-| `register.bat` | Bu kiti makine-geneli `.rad` registry'sine kaydeder — kendi kayıt mantığını taşımaz, sadece hub kökündeki symlink üzerinden workspace'in kendi `rad.ps1`'ini `-Action Register` ile çağırır. Hub kurulu değilse sadece "Hub kurulu değil." der, durur. `-Name` ile farklı ad, `-Unregister` ile kayıt silme. Kit taşınınca/yeniden klonlanınca tekrar çalıştırılmalı. |
 | `generate-ai-configs.ps1` | `.agents/rules`, `.agents/commands`'ı `.claude/`'a senkronlar, `.claude/skills/` link'lerini kurar; her `.agents/skills/*` için `/​<skill-adı>` komut sarmalayıcısı üretir. |
 
 ## `docs/`
