@@ -6,7 +6,7 @@
 
 ## Bu kit nedir, ne değildir
 
-**Nedir:** Bir prompt/kural/skill **denetim ve tasarım metodolojisi** spec-kit'i — desteklenen iki AI aracına (Claude Code ve Codex), beş uzmanlık merceğini aynı anda üstlenip bir prompt/sistem/skill'i analiz etmeyi, bulgu sınıflandırmayı ve (onay alınırsa) revize etmeyi öğretir. `.claude/skills/rad-prompt-studio/`'nun (workspace'in kendi iç aracı) taşınabilir, bağımsız dağıtılabilir versiyonudur.
+**Nedir:** Bir prompt/kural/skill **denetim ve tasarım metodolojisi** spec-kit'i — desteklenen üç AI aracına (Claude Code, Codex ve Antigravity CLI), beş uzmanlık merceğini aynı anda üstlenip bir prompt/sistem/skill'i analiz etmeyi, bulgu sınıflandırmayı ve (onay alınırsa) revize etmeyi öğretir. `.claude/skills/rad-prompt-studio/`'nun (workspace'in kendi iç aracı) taşınabilir, bağımsız dağıtılabilir versiyonudur.
 
 **Ne değildir:**
 - Kod üreten bir kit değil — çıktısı analiz raporları ve (onaylanırsa) revize edilmiş prompt/kural içeriğidir, çalıştırılabilir yazılım değil.
@@ -14,7 +14,7 @@
 
 ## Mimari — tek cümlede
 
-Kuralların, komutların ve becerilerin (skills) **gerçek içeriği sadece `.agents/` altında yaşar**; `.claude/rules` ve `.claude/commands` oradan **otomatik üretilir**, `.claude/skills` ise `.agents/skills`'e junction/symlink'tir (elle düzenlenmez). Cursor, Copilot, Gemini/Antigravity ve Kiro desteği 2026-11-20'de kaldırıldı. Nedeni ve mekanizması: [.agents/rules/sync-workflow.md](../.agents/rules/sync-workflow.md).
+Kuralların, komutların ve becerilerin (skills) **gerçek içeriği sadece `.agents/` altında yaşar**; `.claude/rules` ve `.claude/commands` oradan **otomatik üretilir**, `.claude/skills` ise `.agents/skills`'e junction/symlink'tir (elle düzenlenmez). Cursor, Copilot ve Kiro desteği 2026-11-20'de kaldırıldı. Nedeni ve mekanizması: [.agents/rules/sync-workflow.md](../.agents/rules/sync-workflow.md).
 
 Bu kite özgü ikinci bir akış var — **analiz girdi/çıktı akışı**: `src/`'e bırakılan içerik → beş-mercek kimliğiyle analiz → `src/analysis/`'e `{ai_adı}_v{numara}.md` olarak kayıt. Bkz. [.agents/rules/analysis-output.md](../.agents/rules/analysis-output.md).
 

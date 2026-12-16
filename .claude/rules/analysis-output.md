@@ -1,7 +1,7 @@
 ---
+trigger: glob
 description: "Input/output convention for analysis runs — where material to analyze goes, where results land, how they're named."
-globs: ["src/**", "src/analysis/**"]
-alwaysApply: false
+globs: "src/**, src/analysis/**"
 ---
 
 # Analysis Input/Output Convention

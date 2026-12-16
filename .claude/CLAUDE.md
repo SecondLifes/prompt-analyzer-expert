@@ -75,7 +75,7 @@ improvement silently; let the user decide.
 
 ## Project Stack
 - **Language:** Markdown — prompts, rules, skills, and analysis reports
-- **Native IDE/Runtime:** Claude Code or Codex (the two supported tools)
+- **Native IDE/Runtime:** Claude Code, Codex or Antigravity CLI (the three supported tools)
 - **Main Frameworks:** None — the five-lens methodology
   (`.agents/skills/rad-prompt-studio/`) is the framework
 - **Tests:** No formal test framework — verification is the Repo Auditor
